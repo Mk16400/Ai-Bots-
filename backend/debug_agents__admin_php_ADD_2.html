@@ -1,0 +1,833 @@
+<html>
+<head>
+<!-- VERSION: 2.14-838a   BUILD: 211217-0732   ADD: 2   PHP_SELF: /A11EgIeNt/admin.php-->
+<META NAME="ROBOTS" CONTENT="NONE">
+<META NAME="COPYRIGHT" CONTENT="&copy; 2021 ViciDial Group">
+<META NAME="AUTHOR" CONTENT="ViciDial Group">
+<script language="JavaScript" src="calendar_db.js"></script>
+<script language="JavaScript" src="help.js"></script>
+<div id='HelpDisplayDiv' class='help_info' style='display:none;'></div><link rel="stylesheet" href="calendar.css">
+<link rel="stylesheet" type="text/css" href="vicidial_stylesheet.php">
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ADMINISTRATION: New User Addition</title>
+<script language="Javascript">
+var field_name = '';
+var user = '9999';
+var epoch = '1752753377';
+
+	
+	var weak = new Image();
+	weak.src = "images/weak.png";
+	var medium = new Image();
+	medium.src = "images/medium.png";
+	var strong = new Image();
+	strong.src = "images/strong.png";
+
+	function pwdChanged(pwd_field_str, pwd_img_str, pwd_len_field, pwd_len_min) 
+		{
+		var pwd_field = document.getElementById(pwd_field_str);
+		var pwd_field_value = pwd_field.value;
+		var pwd_img = document.getElementById(pwd_img_str);
+		var pwd_len = pwd_field_value.length
+
+	//	var strong_regex = new RegExp( "^(?=.{8,})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])", "g" );
+	//	var medium_regex = new RegExp( "^(?=.{6,})(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9]))).*$", "g" );
+		var strong_regex = new RegExp( "^(?=.{20,})(?=.*[a-zA-Z])(?=.*[0-9])", "g" );
+		var medium_regex = new RegExp( "^(?=.{10,})(?=.*[a-zA-Z])(?=.*[0-9])", "g" );
+
+		if (strong_regex.test(pwd_field.value) ) 
+			{
+			if (pwd_img.src != strong.src)
+				{pwd_img.src = strong.src;}
+			} 
+		else if (medium_regex.test( pwd_field.value) ) 
+			{
+			if (pwd_img.src != medium.src) 
+				{pwd_img.src = medium.src;}
+			}
+		else 
+			{
+			if (pwd_img.src != weak.src) 
+				{pwd_img.src = weak.src;}
+			}
+		if ( (pwd_len_min > 0) && (pwd_len_min > pwd_len) )
+			{document.getElementById(pwd_len_field).innerHTML = "<font color=red><b>" + pwd_len + "</b></font>";}
+		else
+			{document.getElementById(pwd_len_field).innerHTML = "<font color=black><b>" + pwd_len + "</b></font>";}
+		}
+
+	function openNewWindow(url) 
+		{
+		window.open (url,"",'width=620,height=300,scrollbars=yes,menubar=yes,address=yes');
+		}
+	function scriptInsertField() 
+		{
+		openField = '--A--';
+		closeField = '--B--';
+		var textBox = document.scriptForm.script_text;
+		var scriptIndex = document.getElementById("selectedField").selectedIndex;
+		var insValue =  document.getElementById('selectedField').options[scriptIndex].value;
+		if (document.selection) 
+			{
+			//IE
+			textBox = document.scriptForm.script_text;
+			insValue = document.scriptForm.selectedField.options[document.scriptForm.selectedField.selectedIndex].text;
+			textBox.focus();
+			sel = document.selection.createRange();
+			sel.text = openField + insValue + closeField;
+			} 
+		else if (textBox.selectionStart || textBox.selectionStart == 0) 
+			{
+			//Mozilla
+			var startPos = textBox.selectionStart;
+			var endPos = textBox.selectionEnd;
+			textBox.value = textBox.value.substring(0, startPos)
+			+ openField + insValue + closeField
+			+ textBox.value.substring(endPos, textBox.value.length);
+			}
+		else 
+			{
+			textBox.value += openField + insValue + closeField;
+			}
+		}
+
+		var pass = 'kljKDOOytr789';
+
+	mouseY=0;
+	function getMousePos(event) {
+		mouseY=event.pageY;
+	}
+	document.addEventListener("click", getMousePos);
+
+	function launch_chooser(fieldname,stage)
+		{
+
+		var h = window.innerHeight;		
+		var vposition=mouseY;
+
+		var audiolistURL = "./non_agent_api.php";
+		var audiolistQuery = "source=admin&function=sounds_list&user=" + user + "&pass=" + pass + "&format=selectframe&stage=" + stage + "&comments=" + fieldname;
+		var Iframe_content = '<IFRAME SRC="' + audiolistURL + '?' + audiolistQuery + '"  style="width:740;height:440;background-color:white;" scrolling="NO" frameborder="0" allowtransparency="true" id="audio_chooser_frame' + epoch + '" name="audio_chooser_frame" width="740" height="460" STYLE="z-index:2"> </IFRAME>';
+
+		document.getElementById("audio_chooser_span").style.position = "absolute";
+		document.getElementById("audio_chooser_span").style.left = "220px";
+		document.getElementById("audio_chooser_span").style.top = vposition + "px";
+		document.getElementById("audio_chooser_span").style.visibility = 'visible';
+		document.getElementById("audio_chooser_span").innerHTML = Iframe_content;
+		}
+
+	function launch_moh_chooser(fieldname,stage)
+		{
+
+		var h = window.innerHeight;		
+		var vposition=mouseY;
+
+		var audiolistURL = "./non_agent_api.php";
+		var audiolistQuery = "source=admin&function=moh_list&user=" + user + "&pass=" + pass + "&format=selectframe&stage=" + stage + "&comments=" + fieldname;
+		var Iframe_content = '<IFRAME SRC="' + audiolistURL + '?' + audiolistQuery + '"  style="width:740;height:440;background-color:white;" scrolling="NO" frameborder="0" allowtransparency="true" id="audio_chooser_frame' + epoch + '" name="audio_chooser_frame" width="740" height="460" STYLE="z-index:2"> </IFRAME>';
+
+		document.getElementById("audio_chooser_span").style.position = "absolute";
+		document.getElementById("audio_chooser_span").style.left = "220px";
+		document.getElementById("audio_chooser_span").style.top = vposition + "px";
+		document.getElementById("audio_chooser_span").style.visibility = 'visible';
+		document.getElementById("audio_chooser_span").innerHTML = Iframe_content;
+		}
+
+	function launch_vm_chooser(fieldname,stage)
+		{
+
+		var h = window.innerHeight;		
+		var vposition=mouseY;
+
+		var audiolistURL = "./non_agent_api.php";
+		var audiolistQuery = "source=admin&function=vm_list&user=" + user + "&pass=" + pass + "&format=selectframe&stage=" + stage + "&comments=" + fieldname;
+		var Iframe_content = '<IFRAME SRC="' + audiolistURL + '?' + audiolistQuery + '"  style="width:740;height:440;background-color:white;" scrolling="NO" frameborder="0" allowtransparency="true" id="audio_chooser_frame' + epoch + '" name="audio_chooser_frame" width="740" height="460" STYLE="z-index:2"> </IFRAME>';
+
+		document.getElementById("audio_chooser_span").style.position = "absolute";
+		document.getElementById("audio_chooser_span").style.left = "220px";
+		document.getElementById("audio_chooser_span").style.top = vposition + "px";
+		document.getElementById("audio_chooser_span").style.visibility = 'visible';
+		document.getElementById("audio_chooser_span").innerHTML = Iframe_content;
+		}
+
+	function close_chooser()
+		{
+		document.getElementById("audio_chooser_span").style.visibility = 'hidden';
+		document.getElementById("audio_chooser_span").innerHTML = '';
+		}
+
+	function user_submit()
+		{
+		var user_field = document.getElementById("user");
+		user_field.disabled = false;
+		document.userform.submit();
+		}
+
+	function play_browser_sound(temp_element,temp_volume)
+		{
+		var taskIndex = document.getElementById(temp_element).selectedIndex;
+		var taskValue = document.getElementById(temp_element).options[taskIndex].value;
+		var temp_selected_element = 'BAS_' + taskValue;
+		if ( (taskValue != '---NONE---') && (taskValue != '---DISABLED---') && (taskValue != '') )
+			{
+			var temp_audio = document.getElementById(temp_selected_element);
+			var taskVolIndex = document.getElementById(temp_volume).selectedIndex;
+			var taskVolValue = document.getElementById(temp_volume).options[taskVolIndex].value;
+			var temp_js_volume = (taskVolValue * .01);
+			temp_audio.volume = temp_js_volume;
+		//	alert(temp_selected_element + ' ' + temp_js_volume);
+			temp_audio.play();
+			}
+		}
+	</script>
+
+<style type="text/css">
+<!--
+
+
+
+.auraltext
+	{
+	position: absolute;
+	font-size: 0;
+	left: -1000px;
+	}
+.chart_td
+	{background-image: url(images/gridline58.gif); background-repeat: repeat-x; background-position: left top; border-left: 1px solid #e5e5e5; border-right: 1px solid #e5e5e5; padding:0; border-bottom: 1px solid #e5e5e5; background-color:transparent;}
+
+.head_style
+	{
+	background-color: 015B91;
+	}
+.head_style:hover{background-color: #262626;}
+
+.head_style_selected
+	{
+	background-color: A3C3D6;
+	}
+.head_style_selected:hover{background-color: A3C3D6;}
+
+.subhead_style
+	{
+	background-color: #E6E6E6;
+	}
+.subhead_style:hover{background-color: white;}
+
+.subhead_style_selected
+	{
+	background-color: #C6C6C6;
+	}
+.subhead_style_selected:hover{background-color: #C6C6C6;}
+
+.adminmenu_style_selected
+	{
+	background-color: white;
+	}
+.adminmenu_style_selected:hover{background-color: #E6E6E6;}
+
+.records_list_x
+	{
+	background-color: #B9CBFD;
+	}
+.records_list_x:hover{background-color: #E6E6E6;}
+
+.records_list_y
+	{
+	background-color: #9BB9FB;
+	}
+.records_list_y:hover{background-color: #E6E6E6;}
+
+
+.horiz_line
+	{
+	height: 0px;
+	margin: 0px;
+	border-bottom: 1px solid #E6E6E6;
+	font-size: 1px;
+	}
+.horiz_line_grey
+	{
+	height: 0px;
+	margin: 0px;
+	border-bottom: 1px solid #9E9E9E;
+	font-size: 1px;
+	}
+
+.sub_sub_head_links
+	{
+	font-family:HELVETICA;
+	font-size:11;
+	color:BLACK;
+	}
+
+-->
+
+</style>
+
+</head>
+<BODY BGCOLOR=white marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+<CENTER>
+
+<TABLE BGCOLOR=white cellpadding=0 cellspacing=0>
+<!-- BEGIN SIDEBAR NAVIGATION -->
+<TR><TD VALIGN=TOP WIDTH=170 BGCOLOR=#015B91 ALIGN=CENTER VALIGN=MIDDLE>
+<A HREF="./admin.php"><IMG SRC="./vicidial_admin_web_logo.gif" WIDTH=170 HEIGHT=45 BORDER=0 ALT="System logo"></A>
+<B><FONT FACE="ARIAL,HELVETICA" COLOR=white>ADMINISTRATION</FONT></B><BR>
+
+	<TABLE CELLPADDING=2 CELLSPACING=0 BGCOLOR=#015B91 WIDTH=160>
+		<!-- REPORTS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=999999';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=999999" STYLE="text-decoration:none;"><img src="images/icon_reports.png" border=0 alt="Reports" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Reports </a>
+	</TD></TR>
+
+	<!-- USERS NAVIGATION -->
+	<TR WIDTH=100%><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR WIDTH=160 BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=0A';"><TD ALIGN=LEFT CLASS="head_style_selected" WIDTH=160>
+	<a href="/A11EgIeNt/admin.php?ADD=0A" STYLE="text-decoration:none;"><img src="images/icon_black_users.png" border=0 alt="Users" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:BLACK"><b>Users</a>
+	</TD></TR>
+		<TR CLASS="subhead_style" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=0A';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=0A" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Show Users </a>
+	</TR><TR CLASS="subhead_style_selected" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1';"><TD ALIGN=LEFT>
+		 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=1" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Add A New User </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1A';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=1A" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Copy User </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=550';"><TD ALIGN=LEFT>
+		 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=550" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Search For A User </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='./user_stats.php?user=';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="./user_stats.php?user=" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">User Stats </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='./user_status.php?user=';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="./user_status.php?user=" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">User Status </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='./AST_agent_time_sheet.php?agent=';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="./AST_agent_time_sheet.php?agent=" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Time Sheet </a> </TD></TR>
+	 	<!-- CAMPAIGNS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=10';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=10" STYLE="text-decoration:none;"><img src="images/icon_campaigns.png" border=0 alt="Campaigns" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE">Campaigns</a>
+	</TD></TR>
+		<!-- LISTS NAVIGATION -->
+			<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+		<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=100';"><TD ALIGN=LEFT CLASS="head_style"><a href="/A11EgIeNt/admin.php?ADD=100" STYLE="text-decoration:none;"><img src="images/icon_lists.png" border=0 alt="Lists" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE">Lists</a></TD></TR>
+			<!-- SCRIPTS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1000000';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=1000000" STYLE="text-decoration:none;"><img src="images/icon_scripts.png" border=0 alt="Scripts" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Scripts </a>
+	</TD></TR>
+		<!-- FILTERS NAVIGATION -->
+			<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+		<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=10000000';"><TD ALIGN=LEFT CLASS="head_style"><a href="/A11EgIeNt/admin.php?ADD=10000000" STYLE="text-decoration:none;"><img src="images/icon_filters.png" border=0 alt="Filters" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Filters </a></TD></TR>
+			<!-- INGROUPS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1001';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=1001" STYLE="text-decoration:none;"><img src="images/icon_inbound.png" border=0 alt="Inbound" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Inbound </a>
+	</TD></TR>
+		<!-- USERGROUPS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=100000';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=100000" STYLE="text-decoration:none;"><img src="images/icon_usergroups.png" border=0 alt="User Groups" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> User Groups </a>
+	</TD></TR>
+		<!-- REMOTEAGENTS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=10000';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=10000" STYLE="text-decoration:none;"><img src="images/icon_remoteagents.png" border=0 alt="Remote Agents" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Remote Agents </a>
+	</TD></TR>
+		<!-- ADMIN NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=999998';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=999998" STYLE="text-decoration:none;"><img src="images/icon_admin.png" border=0 alt="Admin" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Admin </a>
+	</TD></TR>
+		<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	</TABLE>
+	<BR>&nbsp;
+</TD><TD VALIGN=TOP WIDTH=770 BGCOLOR=#D9E6FE>
+<!-- END SIDEBAR NAVIGATION -->
+
+<span style="position:absolute;left:300px;top:30px;z-index:1;visibility:hidden;" id="audio_chooser_span">
+
+</span>
+
+<TABLE BGCOLOR=#D9E6FE cellpadding=2 cellspacing=0 WIDTH=770 HEIGHT=15>
+<TR BGCOLOR=#015B91><TD ALIGN=LEFT BGCOLOR=#015B91><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><a href="../A11EgIeNt/welcome.php" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1>HOME</a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1> Timeclock</A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1> Chat</a> | <a href="/A11EgIeNt/admin.php?force_logout=1" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1>Logout</a> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1>(9999)</FONT>
+
+
+</TD><TD ALIGN=RIGHT><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B>Thursday July 17, 2025 7:56:17 AM &nbsp; </B></TD></TR>
+
+<TR BGCOLOR=#015B91>
+
+
+
+
+
+
+
+</TR>
+	<TR><TD ALIGN=LEFT COLSPAN=2 HEIGHT=2 BGCOLOR=#015B91></TD></TR>
+<TR><TD ALIGN=LEFT COLSPAN=2>
+<img src="images/icon_black_users.png" alt="Users" width=42 height=42> <FONT FACE="ARIAL,HELVETICA" COLOR=BLACK SIZE=2><br>USER NOT ADDED - Please go back and look at the data you entered
+<br>user id must be between 2 and 20 characters long
+<br>full name and password must be at least 2 characters long
+<br>you must select a user group
+<TABLE><TR><TD>
+<FONT FACE="ARIAL,HELVETICA" COLOR=BLACK SIZE=2><br>MODIFY A USERS RECORD: <form action=/A11EgIeNt/admin.php method=POST>
+<input type=hidden name=ADD value=4A>
+<input type=hidden name=custom_fields_modify value="">
+<input type=hidden name=user value="">
+<center><TABLE width=750 cellspacing=3>
+<tr bgcolor=#B6D3FC><td align=right>User Number: </td><td align=left><b></b><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-user')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Password: </td><td align=left style="display:table-cell; vertical-align:middle;" NOWRAP><input type=text id=reg_pass name=pass size=50 maxlength=100 value="" onkeyup="return pwdChanged('reg_pass','reg_pass_img','pass_length','0');"><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-pass')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; &nbsp; <font size=1>Strength:</font> <IMG id=reg_pass_img src='images/pixel.gif' style="vertical-align:middle;" onLoad="return pwdChanged('reg_pass','reg_pass_img','pass_length','0');"> &nbsp; <font size=1> Length: <span id=pass_length name=pass_length>0</span></font></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Force Change Password: </td><td align=left><select size=1 name=force_change_password><option value='Y'>Y</option><option value='N'>N</option><option value="" SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-force_change_password')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Last Login Info: </td><td align=left><b> -  -  </b><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-last_login_date')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Full Name: </td><td align=left><input type=text name=full_name size=30 maxlength=30 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-full_name')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>User Level: </td><td align=left><select size=1 name=user_level><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-user_level')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right><A HREF="/A11EgIeNt/admin.php?ADD=311111&user_group=">User Group</A>: </td><td align=left><select size=1 name=user_group>
+<option value="ADMIN">ADMIN - VICIDIAL ADMINISTRATORS</option>
+<option value="Agents">Agents - Agents</option>
+<option SELECTED></option>
+</select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-user_group')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Phone Login: </td><td align=left><input type=text name=phone_login size=20 maxlength=20 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-phone_login')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Phone Pass: </td><td align=left><input type=text name=phone_pass size=40 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-phone_pass')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP>
+</td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Active: </td><td align=left><select size=1 name=active><option value='Y'>Y</option><option value='N'>N</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-active')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Voicemail ID: </td><td align=left><input type=text name=voicemail_id id=voicemail_id size=12 maxlength=10 value=""> <a href="javascript:launch_vm_chooser('voicemail_id','vm');">voicemail chooser</a><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-voicemail_id')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Email: </td><td align=left><input type=text name=email size=40 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-email')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Mobile Number: </td><td align=left><input type=text name=mobile_number size=20 maxlength=20 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-mobile_number')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>User Code: </td><td align=left><input type=text name=user_code size=40 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-optional')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>User Location: </td><td align=left><select size=1 name=user_location><option SELECTED value=""> - default</option>
+</select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-user_location')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Main Territory: </td><td align=left><input type=text name=territory size=40 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-optional')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>User Nickname: </td><td align=left><input type=text name=user_nickname size=40 maxlength=50 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-user_nickname')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td><input type=hidden name=user_new_lead_limit value=""></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>AGENT INTERFACE OPTIONS:</B></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Choose Ingroups: </td><td align=left><select size=1 name=agent_choose_ingroups><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_choose_ingroups')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Choose Blended: </td><td align=left><select size=1 name=agent_choose_blended><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_choose_blended')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Hot Keys Active: </td><td align=left><select size=1 name=hotkeys_active><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-hotkeys_active')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Scheduled Callbacks: </td><td align=left><select size=1 name=scheduled_callbacks><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-scheduled_callbacks')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent-Only Callbacks: </td><td align=left><select size=1 name=agentonly_callbacks><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agentonly_callbacks')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Next-Dial My Callbacks Override: </td><td align=left><select size=1 name=next_dial_my_callbacks><option value='NOT_ACTIVE'>NOT_ACTIVE</option><option value='ENABLED'>ENABLED</option><option value='DISABLED'>DISABLED</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-next_dial_my_callbacks')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Call Manual: </td><td align=left><select size=1 name=agentcall_manual><option>0</option><option>1</option><option>2</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agentcall_manual')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Manual Dial Filter Override: </td><td align=left><select size=1 name=manual_dial_filter>
+				<option value='DISABLED'>DISABLED</option>
+				<option value='NONE'>NONE</option>
+				<option value='DNC_ONLY'>DNC_ONLY</option>
+				<option value='CAMPDNC_ONLY'>CAMPDNC_ONLY</option>
+				<option value='INTERNALDNC_ONLY'>INTERNALDNC_ONLY</option>
+				<option value='DNC_AND_CAMPDNC'>DNC_AND_CAMPDNC</option>
+				<option value='CAMPLISTS_ONLY'>CAMPLISTS_ONLY</option>
+				<option value='CAMPLISTS_ALL'>CAMPLISTS_ALL</option>
+				<option value='SYSTEM'>SYSTEM</option>
+				<option value='DNC_AND_CAMPLISTS'>DNC_AND_CAMPLISTS</option>
+				<option value='CAMPDNC_ONLY_AND_CAMPLISTS'>CAMPDNC_ONLY_AND_CAMPLISTS</option>
+				<option value='INTERNALDNC_ONLY_AND_CAMPLISTS'>INTERNALDNC_ONLY_AND_CAMPLISTS</option>
+				<option value='DNC_AND_CAMPDNC_AND_CAMPLISTS'>DNC_AND_CAMPDNC_AND_CAMPLISTS</option>
+				<option value='DNC_AND_CAMPLISTS_ALL'>DNC_AND_CAMPLISTS_ALL</option>
+				<option value='CAMPDNC_ONLY_AND_CAMPLISTS_ALL'>CAMPDNC_ONLY_AND_CAMPLISTS_ALL</option>
+				<option value='INTERNALDNC_ONLY_AND_CAMPLISTS_ALL'>INTERNALDNC_ONLY_AND_CAMPLISTS_ALL</option>
+				<option value='DNC_AND_CAMPDNC_AND_CAMPLISTS_ALL'>DNC_AND_CAMPDNC_AND_CAMPLISTS_ALL</option>
+				<option value='DNC_AND_SYSTEM'>DNC_AND_SYSTEM</option>
+				<option value='CAMPDNC_ONLY_AND_SYSTEM'>CAMPDNC_ONLY_AND_SYSTEM</option>
+				<option value='INTERNALDNC_ONLY_AND_SYSTEM'>INTERNALDNC_ONLY_AND_SYSTEM</option>
+				<option value='DNC_AND_CAMPDNC_AND_SYSTEM'>DNC_AND_CAMPDNC_AND_SYSTEM</option>
+				<option value='NONE_WITH_ALT'>NONE_WITH_ALT</option>
+				<option value='DNC_ONLY_WITH_ALT'>DNC_ONLY_WITH_ALT</option>
+				<option value='CAMPDNC_ONLY_WITH_ALT'>CAMPDNC_ONLY_WITH_ALT</option>
+				<option value='INTERNALDNC_ONLY_WITH_ALT'>INTERNALDNC_ONLY_WITH_ALT</option>
+				<option value='DNC_AND_CAMPDNC_WITH_ALT'>DNC_AND_CAMPDNC_WITH_ALT</option>
+				<option value='CAMPLISTS_ONLY_WITH_ALT'>CAMPLISTS_ONLY_WITH_ALT</option>
+				<option value='CAMPLISTS_ALL_WITH_ALT'>CAMPLISTS_ALL_WITH_ALT</option>
+				<option value='SYSTEM_WITH_ALT'>SYSTEM_WITH_ALT</option>
+				<option value='DNC_AND_CAMPLISTS_WITH_ALT'>DNC_AND_CAMPLISTS_WITH_ALT</option>
+				<option value='CAMPDNC_ONLY_AND_CAMPLISTS_WITH_ALT'>CAMPDNC_ONLY_AND_CAMPLISTS_WITH_ALT</option>
+				<option value='INTERNALDNC_ONLY_AND_CAMPLISTS_WITH_ALT'>INTERNALDNC_ONLY_AND_CAMPLISTS_WITH_ALT</option>
+				<option value='DNC_AND_CAMPDNC_AND_CAMPLISTS_WITH_ALT'>DNC_AND_CAMPDNC_AND_CAMPLISTS_WITH_ALT</option>
+				<option value='DNC_AND_CAMPLISTS_ALL_WITH_ALT'>DNC_AND_CAMPLISTS_ALL_WITH_ALT</option>
+				<option value='CAMPDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT'>CAMPDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT</option>
+				<option value='INTERNALDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT'>INTERNALDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT</option>
+				<option value='DNC_AND_CAMPDNC_AND_CAMPLISTS_ALL_WITH_ALT'>DNC_AND_CAMPDNC_AND_CAMPLISTS_ALL_WITH_ALT</option>
+				<option value='DNC_AND_SYSTEM_WITH_ALT'>DNC_AND_SYSTEM_WITH_ALT</option>
+				<option value='CAMPDNC_ONLY_AND_SYSTEM_WITH_ALT'>CAMPDNC_ONLY_AND_SYSTEM_WITH_ALT</option>
+				<option value='INTERNALDNC_ONLY_AND_SYSTEM_WITH_ALT'>INTERNALDNC_ONLY_AND_SYSTEM_WITH_ALT</option>
+				<option value='DNC_AND_CAMPDNC_AND_SYSTEM_WITH_ALT'>DNC_AND_CAMPDNC_AND_SYSTEM_WITH_ALT</option>
+				<option value='NONE_WITH_ALT_ADDR3'>NONE_WITH_ALT_ADDR3</option>
+				<option value='DNC_ONLY_WITH_ALT_ADDR3'>DNC_ONLY_WITH_ALT_ADDR3</option>
+				<option value='CAMPDNC_ONLY_WITH_ALT_ADDR3'>CAMPDNC_ONLY_WITH_ALT_ADDR3</option>
+				<option value='INTERNALDNC_ONLY_WITH_ALT_ADDR3'>INTERNALDNC_ONLY_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_CAMPDNC_WITH_ALT_ADDR3'>DNC_AND_CAMPDNC_WITH_ALT_ADDR3</option>
+				<option value='CAMPLISTS_ONLY_WITH_ALT_ADDR3'>CAMPLISTS_ONLY_WITH_ALT_ADDR3</option>
+				<option value='CAMPLISTS_ALL_WITH_ALT_ADDR3'>CAMPLISTS_ALL_WITH_ALT_ADDR3</option>
+				<option value='SYSTEM_WITH_ALT_ADDR3'>SYSTEM_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_CAMPLISTS_WITH_ALT_ADDR3'>DNC_AND_CAMPLISTS_WITH_ALT_ADDR3</option>
+				<option value='CAMPDNC_ONLY_AND_CAMPLISTS_WITH_ALT_ADDR3'>CAMPDNC_ONLY_AND_CAMPLISTS_WITH_ALT_ADDR3</option>
+				<option value='INTERNALDNC_ONLY_AND_CAMPLISTS_WITH_ALT_ADDR3'>INTERNALDNC_ONLY_AND_CAMPLISTS_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_CAMPDNC_AND_CAMPLISTS_WITH_ALT_ADDR3'>DNC_AND_CAMPDNC_AND_CAMPLISTS_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3'>DNC_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3</option>
+				<option value='CAMPDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3'>CAMPDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3</option>
+				<option value='INTERNALDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3'>INTERNALDNC_ONLY_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_CAMPDNC_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3'>DNC_AND_CAMPDNC_AND_CAMPLISTS_ALL_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_SYSTEM_WITH_ALT_ADDR3'>DNC_AND_SYSTEM_WITH_ALT_ADDR3</option>
+				<option value='CAMPDNC_ONLY_AND_SYSTEM_WITH_ALT_ADDR3'>CAMPDNC_ONLY_AND_SYSTEM_WITH_ALT_ADDR3</option>
+				<option value='INTERNALDNC_ONLY_AND_SYSTEM_WITH_ALT_ADDR3'>INTERNALDNC_ONLY_AND_SYSTEM_WITH_ALT_ADDR3</option>
+				<option value='DNC_AND_CAMPDNC_AND_SYSTEM_WITH_ALT_ADDR3'>DNC_AND_CAMPDNC_AND_SYSTEM_WITH_ALT_ADDR3</option>
+				<option value='CALLBACK'>CALLBACK</option>
+				<option value='DNC_AND_CALLBACK'>DNC_AND_CALLBACK</option>
+				<option value='CAMPDNC_ONLY_AND_CALLBACK'>CAMPDNC_ONLY_AND_CALLBACK</option>
+				<option value='INTERNALDNC_ONLY_AND_CALLBACK'>INTERNALDNC_ONLY_AND_CALLBACK</option>
+				<option value='DNC_AND_CAMPDNC_AND_CALLBACK'>DNC_AND_CAMPDNC_AND_CALLBACK</option>
+				<option value='NONE_WITH_ALT_AND_CALLBACK'>NONE_WITH_ALT_AND_CALLBACK</option>
+				<option value='DNC_ONLY_WITH_ALT_AND_CALLBACK'>DNC_ONLY_WITH_ALT_AND_CALLBACK</option>
+				<option value='CAMPDNC_ONLY_WITH_ALT_AND_CALLBACK'>CAMPDNC_ONLY_WITH_ALT_AND_CALLBACK</option>
+				<option value='INTERNALDNC_ONLY_WITH_ALT_AND_CALLBACK'>INTERNALDNC_ONLY_WITH_ALT_AND_CALLBACK</option>
+				<option value='DNC_AND_CAMPDNC_WITH_ALT_AND_CALLBACK'>DNC_AND_CAMPDNC_WITH_ALT_AND_CALLBACK</option>
+				<option value='NONE_WITH_ALT_ADDR3_AND_CALLBACK'>NONE_WITH_ALT_ADDR3_AND_CALLBACK</option>
+				<option value='DNC_ONLY_WITH_ALT_ADDR3_AND_CALLBACK'>DNC_ONLY_WITH_ALT_ADDR3_AND_CALLBACK</option>
+				<option value='CAMPDNC_ONLY_WITH_ALT_ADDR3_AND_CALLBACK'>CAMPDNC_ONLY_WITH_ALT_ADDR3_AND_CALLBACK</option>
+				<option value='INTERNALDNC_ONLY_WITH_ALT_ADDR3_AND_CALLBACK'>INTERNALDNC_ONLY_WITH_ALT_ADDR3_AND_CALLBACK</option>
+				<option value='DNC_AND_CAMPDNC_WITH_ALT_ADDR3_AND_CALLBACK'>DNC_AND_CAMPDNC_WITH_ALT_ADDR3_AND_CALLBACK</option>
+				<option value='' SELECTED></option>
+				</select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-manual_dial_filter')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right></td><td align=left><input type=hidden name=agentcall_email value=></td></tr>
+<tr bgcolor=#B6D3FC><td align=right></td><td align=left><input type=hidden name=agentcall_chat value=></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Recording: </td><td align=left><select size=1 name=vicidial_recording><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_recording')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Transfers: </td><td align=left><select size=1 name=vicidial_transfers><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_transfers')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Closer Default Blended: </td><td align=left><select size=1 name=closer_default_blended><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-closer_default_blended')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right></td><td align=left><input type=hidden name=user_choose_language value=><input type=hidden name=selected_language value=""></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Recording Override: </td><td align=left><select size=1 name=vicidial_recording_override><option value='DISABLED'>DISABLED</option><option value='NEVER'>NEVER</option><option value='ONDEMAND'>ONDEMAND</option><option value='ALLCALLS'>ALLCALLS</option><option value='ALLFORCE'>ALLFORCE</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_recording_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td colspan=2><input type=hidden name=mute_recordings value=""></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Alter Customer Data Override: </td><td align=left><select size=1 name=alter_custdata_override><option value='NOT_ACTIVE'>NOT_ACTIVE</option><option value='ALLOW_ALTER'>ALLOW_ALTER</option><option value=''  SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-alter_custdata_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Alter Customer Phone Override: </td><td align=left><select size=1 name=alter_custphone_override><option value='NOT_ACTIVE'>NOT_ACTIVE</option><option value='ALLOW_ALTER'>ALLOW_ALTER</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-alter_custphone_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Shift Enforcement Override: </td><td align=left><select size=1 name=agent_shift_enforcement_override><option value='DISABLED'>DISABLED</option><option value='OFF'>OFF</option><option value='START'>START</option><option value='ALL'>ALL</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_shift_enforcement_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Call Log View Override: </td><td align=left><select size=1 name=agent_call_log_view_override><option value='DISABLED'>DISABLED</option><option value='Y'>Y</option><option value='N'>N</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_call_log_view_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Campaign Hide Call Log Override: </td><td align=left><select size=1 name=hide_call_log_info><option value='DISABLED'>DISABLED</option><option value='Y'>Y</option><option value='N'>N</option><option value='SHOW_1'>SHOW_1</option><option value='SHOW_2'>SHOW_2</option><option value='SHOW_3'>SHOW_3</option><option value='SHOW_4'>SHOW_4</option><option value='SHOW_5'>SHOW_5</option><option value='SHOW_6'>SHOW_6</option><option value='SHOW_7'>SHOW_7</option><option value='SHOW_8'>SHOW_8</option><option value='SHOW_9'>SHOW_9</option><option value='SHOW_10'>SHOW_10</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-hide_call_log_info')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Lead Search Override: </td><td align=left><select size=1 name=agent_lead_search><option value='DISABLED'>DISABLED</option><option value='ENABLED'>ENABLED</option><option value='LIVE_CALL_INBOUND'>LIVE_CALL_INBOUND</option><option value='LIVE_CALL_INBOUND_AND_MANUAL'>LIVE_CALL_INBOUND_AND_MANUAL</option><option value='NOT_ACTIVE'>NOT_ACTIVE</option><option value='' SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-agent_lead_search_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right><a href="/A11EgIeNt/admin.php?ADD=31111111&lead_filter_id=">Lead Filter</a>: </td><td align=left><select size=1 name=lead_filter_id>
+<option selected value=""> - </option>
+</select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-lead_filter_id')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> <i>only enabled with no-hopper manual dialing</i></td></tr>
+<tr bgcolor=#B6D3FC><td colspan=2><input type=hidden name=user_hide_realtime value=""></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Alert Enabled: </td><td align=left> <IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-alert_enabled')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Allow Alerts: </td><td align=left><select size=1 name=allow_alerts><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-allow_alerts')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Preset Contact Search: </td><td align=left><select size=1 name=preset_contact_search><option value='NOT_ACTIVE'>NOT_ACTIVE</option><option value='DISABLED'>DISABLED</option><option SELECTED value=''></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-preset_contact_search')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Max Inbound Calls: </td><td align=left><input type=text name=max_inbound_calls size=6 maxlength=5 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_inbound_calls')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; &nbsp; <i>inbound calls today: </i></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Max Inbound Calls Filtering Enabled: </td><td align=left><select size=1 name=max_inbound_filter_enabled><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_inbound_filter_enabled')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; &nbsp; <i>inbound filtered calls today: </i></td></tr>
+<tr bgcolor=#B6D3FC><td align=center valign=top colspan=2>Max Inbound Calls Filtering Options: </td></tr>
+<tr><td colspan=2 align=right><table border=0 cellspacing=3><tr><td align=left>Filter Statuses:<IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_inbound_filter_statuses')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; <br><select MULTIPLE size=6 name=max_inbound_filter_statuses[]><option value="A" >A</option>
+<option value="AA" >AA</option>
+<option value="AB" >AB</option>
+<option value="ADC" >ADC</option>
+<option value="ADCT" >ADCT</option>
+<option value="AFAX" >AFAX</option>
+<option value="AFTHRS" >AFTHRS</option>
+<option value="AL" >AL</option>
+<option value="AM" >AM</option>
+<option value="B" >B</option>
+<option value="CALLBK" >CALLBK</option>
+<option value="CBHOLD" >CBHOLD</option>
+<option value="DAIR" >DAIR</option>
+<option value="DC" >DC</option>
+<option value="DEC" >DEC</option>
+<option value="DNC" >DNC</option>
+<option value="DNCC" >DNCC</option>
+<option value="DNCL" >DNCL</option>
+<option value="DROP" >DROP</option>
+<option value="ERI" >ERI</option>
+<option value="IVRXFR" >IVRXFR</option>
+<option value="LRERR" >LRERR</option>
+<option value="LSMERG" >LSMERG</option>
+<option value="MAXCAL" >MAXCAL</option>
+<option value="MLINAT" >MLINAT</option>
+<option value="N" >N</option>
+<option value="NA" >NA</option>
+<option value="NANQUE" >NANQUE</option>
+<option value="NEW" >NEW</option>
+<option value="NI" >NI</option>
+<option value="NP" >NP</option>
+<option value="PDROP" >PDROP</option>
+<option value="PM" >PM</option>
+<option value="PU" >PU</option>
+<option value="QCFAIL" >QCFAIL</option>
+<option value="QVMAIL" >QVMAIL</option>
+<option value="RQXFER" >RQXFER</option>
+<option value="SALE" >SALE</option>
+<option value="SVYCLM" >SVYCLM</option>
+<option value="SVYEXT" >SVYEXT</option>
+<option value="SVYHU" >SVYHU</option>
+<option value="SVYREC" >SVYREC</option>
+<option value="SVYVM" >SVYVM</option>
+<option value="TIMEOT" >TIMEOT</option>
+<option value="XDROP" >XDROP</option>
+<option value="XFER" >XFER</option>
+</select></td>
+<td align=left>Filter In-Groups:<IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_inbound_filter_ingroups')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; <br><select MULTIPLE size=6 name=max_inbound_filter_ingroups[]><option value="AGENTDIRECT" >AGENTDIRECT - Single Agent Direct Queue</option>
+<option value="AGENTDIRECT_CHAT" >AGENTDIRECT_CHAT - Agent Direct Queue for Chats</option>
+<option value="Closers" >Closers - Closers</option>
+</select></td>
+<td align=center width=80>Filter Minimum Seconds:<IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_inbound_filter_min_sec')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; <br><input type=text name=max_inbound_filter_min_sec size=6 maxlength=5 value=""></td></tr></table></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Max Manual Dial Hopper Calls: </td><td align=left><input type=text name=max_hopper_calls size=6 maxlength=5 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_hopper_calls')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; &nbsp; <i>hopper calls today: </i></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Max Manual Dial Hopper Calls Per Hour: </td><td align=left><input type=text name=max_hopper_calls_hour size=6 maxlength=5 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-max_hopper_calls_hour')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP> &nbsp; &nbsp; <i>hopper calls this hour: </i></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Wrap Seconds Override: </td><td align=left><input type=text name=wrapup_seconds_override size=6 maxlength=5 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-wrapup_seconds_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Agent Ready Max Logout Override: </td><td align=left><input type=text name=ready_max_logout size=7 maxlength=6 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-ready_max_logout')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Additional Status Group: </td><td align=left><select size=1 name=status_group_id><option value="">NONE</option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-status_group_id')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<script language="JavaScript">
+ARYcampaign_js_rank = new Array('');
+ARYcampaign_js_grade = new Array('');
+ARYingroup_js_rank = new Array('');
+ARYingroup_js_grade = new Array('');
+var campaign_js_rank_ct = '';
+var campaign_js_grade_ct = '';
+var ingroup_js_rank_ct = '';
+var ingroup_js_grade_ct = '';
+
+function campaign_rank_val_change()
+	{
+	var camp_rank_select = document.getElementById("campaign_js_rank_select");
+	var camp_rank_selected = camp_rank_select.value
+	if (camp_rank_selected.length > 0)
+		{
+		var loop_ct=0;
+		while(loop_ct < campaign_js_rank_ct)
+			{
+			document.getElementById(ARYcampaign_js_rank[loop_ct]).value = camp_rank_selected;
+			loop_ct++;
+			}
+		}
+	}
+function campaign_grade_val_change()
+	{
+	var camp_grade_select = document.getElementById("campaign_js_grade_select");
+	var camp_grade_selected = camp_grade_select.value
+	if (camp_grade_selected.length > 0)
+		{
+		var loop_ct=0;
+		while(loop_ct < campaign_js_grade_ct)
+			{
+			document.getElementById(ARYcampaign_js_grade[loop_ct]).value = camp_grade_selected;
+			loop_ct++;
+			}
+		}
+	}
+function ingroup_rank_val_change()
+	{
+	var camp_rank_select = document.getElementById("ingroup_js_rank_select");
+	var camp_rank_selected = camp_rank_select.value
+	if (camp_rank_selected.length > 0)
+		{
+		var loop_ct=0;
+		while(loop_ct < ingroup_js_rank_ct)
+			{
+			document.getElementById(ARYingroup_js_rank[loop_ct]).value = camp_rank_selected;
+			loop_ct++;
+			}
+		}
+	}
+function ingroup_grade_val_change()
+	{
+	var camp_grade_select = document.getElementById("ingroup_js_grade_select");
+	var camp_grade_selected = camp_grade_select.value
+	if (camp_grade_selected.length > 0)
+		{
+		var loop_ct=0;
+		while(loop_ct < ingroup_js_grade_ct)
+			{
+			document.getElementById(ARYingroup_js_grade[loop_ct]).value = camp_grade_selected;
+			loop_ct++;
+			}
+		}
+	}
+</script>
+<tr bgcolor=#B6D3FC><td align=center colspan=2>Campaign Ranks: <IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-campaign_ranks')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP><BR>
+<table border=0 width=850>
+</table>
+</td></tr>
+<tr bgcolor=#B6D3FC><td align=center colspan=2>Inbound Groups: <IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-closer_campaigns')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP><BR>
+<table border=0 width=850>
+</table>
+</td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Custom 1: </td><td align=left><input type=text name=custom_one size=50 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-custom_one')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Custom 2: </td><td align=left><input type=text name=custom_two size=50 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-custom_one')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Custom 3: </td><td align=left><input type=text name=custom_three size=50 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-custom_one')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Custom 4: </td><td align=left><input type=text name=custom_four size=50 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-custom_one')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B6D3FC><td align=right>Custom 5: </td><td align=left><input type=text name=custom_five size=50 maxlength=100 value=""><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-custom_one')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right><input type=hidden name=qc_enabled value=""><input type=hidden name=qc_user_level value=""><input type=hidden name=qc_pass value=""><input type=hidden name=qc_finish value=""><input type=hidden name=qc_commit value=""></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>ADMIN REPORT OPTIONS:</td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Realtime Block User Info: </td><td align=left><select size=1 name=realtime_block_user_info><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-realtime_block_user_info')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Admin Hide Lead Data: </td><td align=left><select size=1 name=admin_hide_lead_data><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-admin_hide_lead_data')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Admin Hide Phone Data: </td><td align=left><select size=1 name=admin_hide_phone_data><option>0</option><option>1</option><option value='2_DIGITS'>2_DIGITS</option><option value='3_DIGITS'>3_DIGITS</option><option value='4_DIGITS'>4_DIGITS</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-admin_hide_phone_data')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Search Lead Ignore Group Restrictions: </td><td align=left><select size=1 name=ignore_group_on_search><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-ignore_group_on_search')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right></td><td align=left><input type=hidden name=user_admin_redirect_url value=""></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>ADMIN INTERFACE OPTIONS:</td></tr>
+<tr bgcolor=#9BB9FB><td align=right>View Reports: </td><td align=left><select size=1 name=view_reports><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-view_reports')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right></td><td align=left><input type=hidden name=access_recordings value=""></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Alter Agent Interface Options: </td><td align=left><select size=1 name=alter_agent_interface_options><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-alter_agent_interface_options')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Users: </td><td align=left><select size=1 name=modify_users><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Change Agent Campaign: </td><td align=left><select size=1 name=change_agent_campaign><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-change_agent_campaign')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete Users: </td><td align=left><select size=1 name=delete_users><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_users')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Modify User Groups: </td><td align=left><select size=1 name=modify_usergroups><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Delete User Groups: </td><td align=left><select size=1 name=delete_user_groups><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_user_groups')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Lists: </td><td align=left><select size=1 name=modify_lists><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete Lists: </td><td align=left><select size=1 name=delete_lists><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_lists')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Load Leads: </td><td align=left><select size=1 name=load_leads><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-load_leads')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Leads: </td><td align=left><select size=1 name=modify_leads><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_leads')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>GDPR-Compliant Export Delete Leads: </td><td align=left><select size=1 name=export_gdpr_leads><option>0</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-export_gdpr_leads')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Download Lists: </td><td align=left><select size=1 name=download_lists><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-download_lists')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Export Reports: </td><td align=left><select size=1 name=export_reports><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-export_reports')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete From DNC Lists: </td><td align=left><select size=1 name=delete_from_dnc><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_from_dnc')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Modify Campaigns: </td><td align=left><select size=1 name=modify_campaigns><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Campaign Detail: </td><td align=left><select size=1 name=campaign_detail><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-campaign_detail')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Delete Campaigns: </td><td align=left><select size=1 name=delete_campaigns><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_campaigns')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify In-Groups: </td><td align=left><select size=1 name=modify_ingroups><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete In-Groups: </td><td align=left><select size=1 name=delete_ingroups><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_ingroups')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify DIDs: </td><td align=left><select size=1 name=modify_inbound_dids><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete DIDs: </td><td align=left><select size=1 name=delete_inbound_dids><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_ingroups')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Custom Dialplans: </td><td align=left><select size=1 name=modify_custom_dialplans><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_custom_dialplans')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Modify Remote Agents: </td><td align=left><select size=1 name=modify_remoteagents><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Delete Remote Agents: </td><td align=left><select size=1 name=delete_remote_agents><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_remote_agents')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Scripts: </td><td align=left><select size=1 name=modify_scripts><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete Scripts: </td><td align=left><select size=1 name=delete_scripts><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_scripts')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Modify Filters: </td><td align=left><select size=1 name=modify_filters><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Delete Filters: </td><td align=left><select size=1 name=delete_filters><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_filters')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>AGC Admin Access: </td><td align=left><select size=1 name=ast_admin_access><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-ast_admin_access')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>AGC Delete Phones: </td><td align=left><select size=1 name=ast_delete_phones><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-ast_delete_phones')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Call Times: </td><td align=left><select size=1 name=modify_call_times><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_call_times')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Delete Call Times: </td><td align=left><select size=1 name=delete_call_times><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_call_times')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Servers: </td><td align=left><select size=1 name=modify_servers><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_servers')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Shifts: </td><td align=left><select size=1 name=modify_shifts><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Phones: </td><td align=left><select size=1 name=modify_phones><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_phones')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Carriers: </td><td align=left><select size=1 name=modify_carriers><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right></td><td align=left><input type=hidden name=modify_email_accounts value=></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Labels: </td><td align=left><select size=1 name=modify_labels><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Colors: </td><td align=left><select size=1 name=modify_colors><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right></td><td align=left><input type=hidden name=modify_languages value=></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Statuses: </td><td align=left><select size=1 name=modify_statuses><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_statuses')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Voicemail: </td><td align=left><select size=1 name=modify_voicemail><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Audio Store: </td><td align=left><select size=1 name=modify_audiostore><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Music On Hold: </td><td align=left><select size=1 name=modify_moh><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify TTS: </td><td align=left><select size=1 name=modify_tts><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Modify Contacts: </td><td align=left><select size=1 name=modify_contacts><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>CallCard Access: </td><td align=left><select size=1 name=callcard_admin><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_sections')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right></td><td align=left><input type=hidden name=modify_auto_reports value=></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Add Timeclock Log Record: </td><td align=left><select size=1 name=add_timeclock_log><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-add_timeclock_log')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Modify Timeclock Log Record: </td><td align=left><select size=1 name=modify_timeclock_log><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-modify_timeclock_log')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=right>Delete Timeclock Log Record: </td><td align=left><select size=1 name=delete_timeclock_log><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-delete_timeclock_log')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Manager Shift Enforcement Override: </td><td align=left><select size=1 name=manager_shift_enforcement_override><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-manager_shift_enforcement_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Manager Pause Code Approval: </td><td align=left><select size=1 name=pause_code_approval><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-pause_code_approval')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td colspan=2><input type=hidden name=admin_cf_show_hidden value=""></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>SECURITY OPTIONS, Only enable if needed:</td></tr>
+<tr bgcolor=#B9CBFD><td align=right></td><td align=left><input type=hidden name=modify_ip_lists value=><input type=hidden name=ignore_ip_list value=></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Two Factor Auth Override: </td><td align=left><select size=1 name=two_factor_override><option value="NOT_ACTIVE">NOT_ACTIVE</option><option value="DISABLED">DISABLED</option><option SELECTED value=""></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-two_factor_override')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>API USER OPTIONS, Only enable if needed:</td></tr>
+<tr bgcolor=#B9CBFD><td align=right>Agent API Access: </td><td align=left><select size=1 name=vdc_agent_api_access><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-vdc_agent_api_access')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>API List Restrict: </td><td align=left><select size=1 name=api_list_restrict><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-api_list_restrict')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#B9CBFD><td align=right>API Allowed Functions: </td><td align=left><select MULTIPLE size=8 name=api_allowed_functions[]>
+<option value="ALL_FUNCTIONS" >ALL_FUNCTIONS</option>
+<option value="add_group_alias" >add_group_alias</option>
+<option value="add_lead" >add_lead</option>
+<option value="add_list" >add_list</option>
+<option value="add_phone" >add_phone</option>
+<option value="add_phone_alias" >add_phone_alias</option>
+<option value="add_user" >add_user</option>
+<option value="agent_ingroup_info" >agent_ingroup_info</option>
+<option value="agent_stats_export" >agent_stats_export</option>
+<option value="agent_status" >agent_status</option>
+<option value="audio_playback" >audio_playback</option>
+<option value="blind_monitor" >blind_monitor</option>
+<option value="call_agent" >call_agent</option>
+<option value="callid_info" >callid_info</option>
+<option value="change_ingroups" >change_ingroups</option>
+<option value="check_phone_number" >check_phone_number</option>
+<option value="copy_user" >copy_user</option>
+<option value="did_log_export" >did_log_export</option>
+<option value="external_add_lead" >external_add_lead</option>
+<option value="external_dial" >external_dial</option>
+<option value="external_hangup" >external_hangup</option>
+<option value="external_pause" >external_pause</option>
+<option value="external_status" >external_status</option>
+<option value="in_group_status" >in_group_status</option>
+<option value="logout" >logout</option>
+<option value="moh_list" >moh_list</option>
+<option value="park_call" >park_call</option>
+<option value="pause_code" >pause_code</option>
+<option value="preview_dial_action" >preview_dial_action</option>
+<option value="ra_call_control" >ra_call_control</option>
+<option value="recording" >recording</option>
+<option value="recording_lookup" >recording_lookup</option>
+<option value="send_dtmf" >send_dtmf</option>
+<option value="server_refresh" >server_refresh</option>
+<option value="set_timer_action" >set_timer_action</option>
+<option value="sounds_list" >sounds_list</option>
+<option value="st_get_agent_active_lead" >st_get_agent_active_lead</option>
+<option value="st_login_log" >st_login_log</option>
+<option value="transfer_conference" >transfer_conference</option>
+<option value="update_fields" >update_fields</option>
+<option value="update_lead" >update_lead</option>
+<option value="batch_update_lead" >batch_update_lead</option>
+<option value="update_list" >update_list</option>
+<option value="list_info" >list_info</option>
+<option value="list_custom_fields" >list_custom_fields</option>
+<option value="update_log_entry" >update_log_entry</option>
+<option value="update_phone" >update_phone</option>
+<option value="update_phone_alias" >update_phone_alias</option>
+<option value="update_user" >update_user</option>
+<option value="user_group_status" >user_group_status</option>
+<option value="vm_list" >vm_list</option>
+<option value="webphone_url" >webphone_url</option>
+<option value="webserver" >webserver</option>
+<option value="logged_in_agents" >logged_in_agents</option>
+<option value="update_campaign" >update_campaign</option>
+<option value="add_did" >add_did</option>
+<option value="update_did" >update_did</option>
+<option value="lead_field_info" >lead_field_info</option>
+<option value="lead_all_info" >lead_all_info</option>
+<option value="phone_number_log" >phone_number_log</option>
+<option value="switch_lead" >switch_lead</option>
+<option value="ccc_lead_info" >ccc_lead_info</option>
+<option value="lead_status_search" >lead_status_search</option>
+<option value="lead_search" >lead_search</option>
+<option value="call_status_stats" >call_status_stats</option>
+<option value="calls_in_queue_count" >calls_in_queue_count</option>
+<option value="force_fronter_leave_3way" >force_fronter_leave_3way</option>
+<option value="force_fronter_audio_stop" >force_fronter_audio_stop</option>
+<option value="update_cid_group_entry" >update_cid_group_entry</option>
+<option value="add_dnc_phone" >add_dnc_phone</option>
+<option value="add_fpg_phone" >add_fpg_phone</option>
+</select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-api_allowed_functions')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>DISABLE ADMIN AND AGENT SCREEN OPTIONS:</td></tr>
+<tr bgcolor=#B9CBFD><td align=right>API Only User: </td><td align=left><select size=1 name=api_only_user><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-api_only_user')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#015B91><td colspan=2 align=center><font color=white><B>LEVEL 9 ADMIN OPTIONS:</td></tr>
+<input type=hidden name=modify_same_user_level id=modify_same_user_level value="0">
+<tr bgcolor=#9BB9FB><td align=right>Alter Admin Interface Options: </td><td align=left><select size=1 name=alter_admin_interface_options><option>0</option><option>1</option><option SELECTED></option></select><IMG SRC="help.png" onClick="FillAndShowHelpDiv(event, '#users-alter_admin_interface_options')" WIDTH=20 HEIGHT=20 BORDER=0 ALT="HELP" ALIGN=TOP></td></tr>
+<tr bgcolor=#9BB9FB><td align=center colspan=2><input style='background-color:#EFEFEF' type=submit name=SUBMIT value='SUBMIT'></td></tr>
+</TABLE></center>
+<br><br><a href="/A11EgIeNt/admin.php?ADD=5&user=">DELETE THIS USER</a>
+<br><br><a href="./AST_agent_time_sheet.php?agent=">Click here for user time sheet</a>
+<br><br><a href="./user_status.php?user=">Click here for user status</a>
+<br><br><a href="./user_stats.php?user=">Click here for user stats</a>
+<br><br><a href="./AST_agent_days_detail.php?user=&query_date=2025-07-17&end_date=2025-07-17&group[]=--ALL--&shift=ALL">Click here for user multiple day status detail report</a>
+<br><br><a href="/A11EgIeNt/admin.php?ADD=8&user=">Click here for user CallBack Holds</a>
+<br><br><a href="/A11EgIeNt/admin.php?ADD=720000000000000&category=USERS&stage=">Click here to see Admin changes to this record</FONT>
+</TD></TR></TABLE></center>
+</TD></TR></TABLE></center>
+</TD></TR>
+<TR><TD bgcolor=#015B91 ALIGN=CENTER>
+<FONT STYLE="font-family:HELVETICA;font-size:9;color:white;"><br><br><!-- RUNTIME: 0 seconds<BR> -->VERSION: 2.14-838a<BR>BUILD: 211217-0732
+<BR><a href="/A11EgIeNt/admin.php?ADD=999995"><font color=white>&copy; 2021 ViciDial Group</font></a><BR><img src="images/pixel.gif"></FONT>
+
+</TD><TD BGCOLOR=#D9E6FE>
+</TD></TR><TABLE>
+</body>
+<script language="Javascript">
+if (!window.A_TCALSIDX)
+	{
+	if (document.addEventListener)
+		window.removeEventListener('scroll', f_tcalHideAll);
+	if (window.attachEvent)
+		window.detachEvent('onscroll', f_tcalHideAll);
+	}
+</script>
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+</head>
+</html>

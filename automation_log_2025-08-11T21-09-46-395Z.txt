@@ -1,0 +1,207 @@
+[2025-08-11T21:09:46.395Z] [SYSTEM] === ALPHONIC BOTS AUTOMATION STARTED ===
+[2025-08-11T21:09:46.397Z] [CONFIG] Configuration: {
+  "SERVER_URL": "http://localhost:5000",
+  "ADMIN_USERNAME": "admin",
+  "ADMIN_PASSWORD": "admin123",
+  "AGENT_ID": "1001",
+  "AGENT_PASSWORD": "hello123",
+  "VICIDIAL_URL": "http://138.201.82.40/agc/vicidial.php",
+  "CAMPAIGN_ID": "001",
+  "BOT_ID": "bot_001"
+}
+[2025-08-11T21:09:46.397Z] [PHASE] === TESTING UNAUTHENTICATED ENDPOINTS ===
+[2025-08-11T21:09:46.398Z] [TEST] Testing Health check...
+[2025-08-11T21:09:46.398Z] [REQUEST] Making GET request to /health
+{
+  "useAuth": false
+}
+[2025-08-11T21:09:46.424Z] [SUCCESS] Request successful: 200
+[2025-08-11T21:09:46.425Z] [SUCCESS] ✅ Health check: SUCCESS
+{
+  "status": "OK",
+  "timestamp": "2025-08-11T21:09:46.420Z",
+  "uptime": 403.6418489,
+  "environment": "development"
+}
+[2025-08-11T21:09:46.425Z] [TEST] Testing API Health check...
+[2025-08-11T21:09:46.425Z] [REQUEST] Making GET request to /api/health
+{
+  "useAuth": false
+}
+[2025-08-11T21:09:46.430Z] [SUCCESS] Request successful: 200
+[2025-08-11T21:09:46.430Z] [SUCCESS] ✅ API Health check: SUCCESS
+{
+  "status": "OK",
+  "timestamp": "2025-08-11T21:09:46.429Z",
+  "uptime": 403.6507855,
+  "environment": "development",
+  "services": {
+    "vicidial": "live",
+    "googleCloud": "live"
+  }
+}
+[2025-08-11T21:09:46.431Z] [TEST] Testing Bot activation status...
+[2025-08-11T21:09:46.431Z] [REQUEST] Making GET request to /api/bot-activation-status
+{
+  "useAuth": false
+}
+[2025-08-11T21:09:46.434Z] [SUCCESS] Request successful: 200
+[2025-08-11T21:09:46.434Z] [SUCCESS] ✅ Bot activation status: SUCCESS
+{
+  "success": true,
+  "totalAgents": 0,
+  "totalAssignments": 1,
+  "agentStatuses": [],
+  "dialerLevels": {},
+  "timestamp": "2025-08-11T21:09:46.433Z",
+  "systemActive": true
+}
+[2025-08-11T21:09:46.434Z] [TEST] Testing Quick diagnostic...
+[2025-08-11T21:09:46.434Z] [REQUEST] Making GET request to /api/diagnostic/quick
+{
+  "useAuth": false
+}
+[2025-08-11T21:09:47.442Z] [SUCCESS] Request successful: 200
+[2025-08-11T21:09:47.443Z] [SUCCESS] ✅ Quick diagnostic: SUCCESS
+{
+  "success": true,
+  "diagnostic": {
+    "timestamp": "2025-08-11T21:09:46.437Z",
+    "services": {
+      "tts": {
+        "status": "OK",
+        "message": "TTS service initialized"
+      },
+      "stt": {
+        "status": "OK",
+        "message": "STT connected to Vosk server"
+      },
+      "botAssignments": {
+        "status": "OK",
+        "agentCount": 0,
+        "readyAgents": 0
+      },
+      "ami": {
+        "status": "OK",
+        "message": "AMI connection available"
+      }
+    },
+    "criticalIssues": [],
+    "recommendations": [],
+    "overallHealth": "HEALTHY"
+  },
+  "timestamp": "2025-08-11T21:09:47.442Z"
+}
+[2025-08-11T21:09:47.443Z] [TEST] Testing Status with auto-fix...
+[2025-08-11T21:09:47.444Z] [REQUEST] Making GET request to /api/status-with-autofix
+{
+  "useAuth": false
+}
+[2025-08-11T21:09:47.448Z] [SUCCESS] Request successful: 200
+[2025-08-11T21:09:47.448Z] [SUCCESS] ✅ Status with auto-fix: SUCCESS
+{
+  "success": true,
+  "totalAgents": 0,
+  "totalAssignments": 1,
+  "agentStatuses": [],
+  "dialerLevels": {},
+  "autoFixes": [],
+  "fixesApplied": 0,
+  "timestamp": "2025-08-11T21:09:47.447Z"
+}
+[2025-08-11T21:09:47.449Z] [PHASE] === ATTEMPTING AUTHENTICATION ===
+[2025-08-11T21:09:47.449Z] [AUTH] Attempting admin login...
+[2025-08-11T21:09:47.449Z] [REQUEST] Making POST request to /api/auth/login
+{
+  "useAuth": false
+}
+[2025-08-11T21:09:47.455Z] [ERROR] Request failed: /api/auth/login
+{
+  "status": 400,
+  "message": "Username, password, and userType are required",
+  "details": {
+    "error": "Missing required fields",
+    "message": "Username, password, and userType are required"
+  }
+}
+[2025-08-11T21:09:47.455Z] [ERROR] ❌ Authentication failed!
+{
+  "error": "Missing required fields",
+  "message": "Username, password, and userType are required"
+}
+[2025-08-11T21:09:47.455Z] [PHASE] === TESTING BOT ASSIGNMENT ===
+[2025-08-11T21:09:47.455Z] [TEST] Testing quick assignment...
+[2025-08-11T21:09:47.456Z] [REQUEST] Making POST request to /api/quick-assign
+{
+  "useAuth": false
+}
+[2025-08-11T21:10:09.005Z] [ERROR] Request failed: /api/quick-assign
+{
+  "message": "read ECONNRESET"
+}
+[2025-08-11T21:10:09.006Z] [ERROR] ❌ Quick assignment failed: Unknown error
+"read ECONNRESET"
+[2025-08-11T21:10:09.006Z] [PHASE] === TESTING AGENT ACTIVATION ===
+[2025-08-11T21:10:09.007Z] [TEST] Testing agent ready API for agent 1001...
+[2025-08-11T21:10:09.007Z] [REQUEST] Making POST request to /api/test-agent-ready/1001
+{
+  "useAuth": false
+}
+[2025-08-11T21:10:09.010Z] [ERROR] Request failed: /api/test-agent-ready/1001
+{
+  "message": "connect ECONNREFUSED ::1:5000"
+}
+[2025-08-11T21:10:09.011Z] [ERROR] ❌ Agent ready API test failed
+"connect ECONNREFUSED ::1:5000"
+[2025-08-11T21:10:09.011Z] [TEST] Testing aggressive activation for agent 1001...
+[2025-08-11T21:10:09.011Z] [REQUEST] Making POST request to /api/aggressive-activate/1001
+{
+  "useAuth": false
+}
+[2025-08-11T21:10:09.015Z] [ERROR] Request failed: /api/aggressive-activate/1001
+{
+  "message": "connect ECONNREFUSED ::1:5000"
+}
+[2025-08-11T21:10:09.016Z] [ERROR] ❌ Aggressive activation failed
+"connect ECONNREFUSED ::1:5000"
+[2025-08-11T21:10:09.016Z] [TEST] Testing force agent ready for agent 1001...
+[2025-08-11T21:10:09.016Z] [REQUEST] Making POST request to /api/force-agent-ready/1001
+{
+  "useAuth": false
+}
+[2025-08-11T21:10:09.019Z] [ERROR] Request failed: /api/force-agent-ready/1001
+{
+  "message": "connect ECONNREFUSED ::1:5000"
+}
+[2025-08-11T21:10:09.020Z] [ERROR] ❌ Force agent ready failed
+"connect ECONNREFUSED ::1:5000"
+[2025-08-11T21:10:09.020Z] [PHASE] === CHECKING SYSTEM STATUS ===
+[2025-08-11T21:10:09.021Z] [REQUEST] Making GET request to /api/bot-activation-status
+{
+  "useAuth": false
+}
+[2025-08-11T21:10:09.024Z] [ERROR] Request failed: /api/bot-activation-status
+{
+  "message": "connect ECONNREFUSED ::1:5000"
+}
+[2025-08-11T21:10:09.024Z] [ERROR] ❌ Failed to retrieve system status
+"connect ECONNREFUSED ::1:5000"
+[2025-08-11T21:10:09.024Z] [PHASE] === LAUNCHING BROWSER FOR AGENT LOGIN ===
+[2025-08-11T21:10:09.531Z] [SUCCESS] ✅ Browser launched successfully
+[2025-08-11T21:10:09.532Z] [PHASE] === PERFORMING AGENT LOGIN VIA PUPPETEER ===
+[2025-08-11T21:10:09.592Z] [INFO] Navigating to Vicidial: http://138.201.82.40/agc/vicidial.php
+[2025-08-11T21:10:10.012Z] [ERROR] ❌ Error during agent login
+{}
+[2025-08-11T21:10:10.013Z] [PHASE] === RUNNING COMPREHENSIVE SYSTEM TEST ===
+[2025-08-11T21:10:10.013Z] [REQUEST] Making GET request to /api/diagnostic/comprehensive
+{
+  "useAuth": false
+}
+[2025-08-11T21:10:10.016Z] [ERROR] Request failed: /api/diagnostic/comprehensive
+{
+  "message": "connect ECONNREFUSED ::1:5000"
+}
+[2025-08-11T21:10:10.016Z] [ERROR] ❌ Comprehensive diagnostic failed
+"connect ECONNREFUSED ::1:5000"
+[2025-08-11T21:10:10.017Z] [SYSTEM] === ALL TESTS COMPLETED ===
+[2025-08-11T21:10:10.017Z] [INFO] Browser kept open for monitoring. Close manually when done.

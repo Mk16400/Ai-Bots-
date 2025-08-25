@@ -1,0 +1,465 @@
+<html>
+<head>
+<!-- VERSION: 2.14-838a   BUILD: 211217-0732   ADD: 0A   PHP_SELF: /A11EgIeNt/admin.php-->
+<META NAME="ROBOTS" CONTENT="NONE">
+<META NAME="COPYRIGHT" CONTENT="&copy; 2021 ViciDial Group">
+<META NAME="AUTHOR" CONTENT="ViciDial Group">
+<script language="JavaScript" src="calendar_db.js"></script>
+<script language="JavaScript" src="help.js"></script>
+<div id='HelpDisplayDiv' class='help_info' style='display:none;'></div><link rel="stylesheet" href="calendar.css">
+<link rel="stylesheet" type="text/css" href="vicidial_stylesheet.php">
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ADMINISTRATION: Users List</title>
+<script language="Javascript">
+var field_name = '';
+var user = '9999';
+var epoch = '1752753649';
+
+	
+	var weak = new Image();
+	weak.src = "images/weak.png";
+	var medium = new Image();
+	medium.src = "images/medium.png";
+	var strong = new Image();
+	strong.src = "images/strong.png";
+
+	function pwdChanged(pwd_field_str, pwd_img_str, pwd_len_field, pwd_len_min) 
+		{
+		var pwd_field = document.getElementById(pwd_field_str);
+		var pwd_field_value = pwd_field.value;
+		var pwd_img = document.getElementById(pwd_img_str);
+		var pwd_len = pwd_field_value.length
+
+	//	var strong_regex = new RegExp( "^(?=.{8,})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])", "g" );
+	//	var medium_regex = new RegExp( "^(?=.{6,})(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9]))).*$", "g" );
+		var strong_regex = new RegExp( "^(?=.{20,})(?=.*[a-zA-Z])(?=.*[0-9])", "g" );
+		var medium_regex = new RegExp( "^(?=.{10,})(?=.*[a-zA-Z])(?=.*[0-9])", "g" );
+
+		if (strong_regex.test(pwd_field.value) ) 
+			{
+			if (pwd_img.src != strong.src)
+				{pwd_img.src = strong.src;}
+			} 
+		else if (medium_regex.test( pwd_field.value) ) 
+			{
+			if (pwd_img.src != medium.src) 
+				{pwd_img.src = medium.src;}
+			}
+		else 
+			{
+			if (pwd_img.src != weak.src) 
+				{pwd_img.src = weak.src;}
+			}
+		if ( (pwd_len_min > 0) && (pwd_len_min > pwd_len) )
+			{document.getElementById(pwd_len_field).innerHTML = "<font color=red><b>" + pwd_len + "</b></font>";}
+		else
+			{document.getElementById(pwd_len_field).innerHTML = "<font color=black><b>" + pwd_len + "</b></font>";}
+		}
+
+	function openNewWindow(url) 
+		{
+		window.open (url,"",'width=620,height=300,scrollbars=yes,menubar=yes,address=yes');
+		}
+	function scriptInsertField() 
+		{
+		openField = '--A--';
+		closeField = '--B--';
+		var textBox = document.scriptForm.script_text;
+		var scriptIndex = document.getElementById("selectedField").selectedIndex;
+		var insValue =  document.getElementById('selectedField').options[scriptIndex].value;
+		if (document.selection) 
+			{
+			//IE
+			textBox = document.scriptForm.script_text;
+			insValue = document.scriptForm.selectedField.options[document.scriptForm.selectedField.selectedIndex].text;
+			textBox.focus();
+			sel = document.selection.createRange();
+			sel.text = openField + insValue + closeField;
+			} 
+		else if (textBox.selectionStart || textBox.selectionStart == 0) 
+			{
+			//Mozilla
+			var startPos = textBox.selectionStart;
+			var endPos = textBox.selectionEnd;
+			textBox.value = textBox.value.substring(0, startPos)
+			+ openField + insValue + closeField
+			+ textBox.value.substring(endPos, textBox.value.length);
+			}
+		else 
+			{
+			textBox.value += openField + insValue + closeField;
+			}
+		}
+
+		var pass = 'kljKDOOytr789';
+
+	mouseY=0;
+	function getMousePos(event) {
+		mouseY=event.pageY;
+	}
+	document.addEventListener("click", getMousePos);
+
+	function launch_chooser(fieldname,stage)
+		{
+
+		var h = window.innerHeight;		
+		var vposition=mouseY;
+
+		var audiolistURL = "./non_agent_api.php";
+		var audiolistQuery = "source=admin&function=sounds_list&user=" + user + "&pass=" + pass + "&format=selectframe&stage=" + stage + "&comments=" + fieldname;
+		var Iframe_content = '<IFRAME SRC="' + audiolistURL + '?' + audiolistQuery + '"  style="width:740;height:440;background-color:white;" scrolling="NO" frameborder="0" allowtransparency="true" id="audio_chooser_frame' + epoch + '" name="audio_chooser_frame" width="740" height="460" STYLE="z-index:2"> </IFRAME>';
+
+		document.getElementById("audio_chooser_span").style.position = "absolute";
+		document.getElementById("audio_chooser_span").style.left = "220px";
+		document.getElementById("audio_chooser_span").style.top = vposition + "px";
+		document.getElementById("audio_chooser_span").style.visibility = 'visible';
+		document.getElementById("audio_chooser_span").innerHTML = Iframe_content;
+		}
+
+	function launch_moh_chooser(fieldname,stage)
+		{
+
+		var h = window.innerHeight;		
+		var vposition=mouseY;
+
+		var audiolistURL = "./non_agent_api.php";
+		var audiolistQuery = "source=admin&function=moh_list&user=" + user + "&pass=" + pass + "&format=selectframe&stage=" + stage + "&comments=" + fieldname;
+		var Iframe_content = '<IFRAME SRC="' + audiolistURL + '?' + audiolistQuery + '"  style="width:740;height:440;background-color:white;" scrolling="NO" frameborder="0" allowtransparency="true" id="audio_chooser_frame' + epoch + '" name="audio_chooser_frame" width="740" height="460" STYLE="z-index:2"> </IFRAME>';
+
+		document.getElementById("audio_chooser_span").style.position = "absolute";
+		document.getElementById("audio_chooser_span").style.left = "220px";
+		document.getElementById("audio_chooser_span").style.top = vposition + "px";
+		document.getElementById("audio_chooser_span").style.visibility = 'visible';
+		document.getElementById("audio_chooser_span").innerHTML = Iframe_content;
+		}
+
+	function launch_vm_chooser(fieldname,stage)
+		{
+
+		var h = window.innerHeight;		
+		var vposition=mouseY;
+
+		var audiolistURL = "./non_agent_api.php";
+		var audiolistQuery = "source=admin&function=vm_list&user=" + user + "&pass=" + pass + "&format=selectframe&stage=" + stage + "&comments=" + fieldname;
+		var Iframe_content = '<IFRAME SRC="' + audiolistURL + '?' + audiolistQuery + '"  style="width:740;height:440;background-color:white;" scrolling="NO" frameborder="0" allowtransparency="true" id="audio_chooser_frame' + epoch + '" name="audio_chooser_frame" width="740" height="460" STYLE="z-index:2"> </IFRAME>';
+
+		document.getElementById("audio_chooser_span").style.position = "absolute";
+		document.getElementById("audio_chooser_span").style.left = "220px";
+		document.getElementById("audio_chooser_span").style.top = vposition + "px";
+		document.getElementById("audio_chooser_span").style.visibility = 'visible';
+		document.getElementById("audio_chooser_span").innerHTML = Iframe_content;
+		}
+
+	function close_chooser()
+		{
+		document.getElementById("audio_chooser_span").style.visibility = 'hidden';
+		document.getElementById("audio_chooser_span").innerHTML = '';
+		}
+
+	function user_submit()
+		{
+		var user_field = document.getElementById("user");
+		user_field.disabled = false;
+		document.userform.submit();
+		}
+
+	function play_browser_sound(temp_element,temp_volume)
+		{
+		var taskIndex = document.getElementById(temp_element).selectedIndex;
+		var taskValue = document.getElementById(temp_element).options[taskIndex].value;
+		var temp_selected_element = 'BAS_' + taskValue;
+		if ( (taskValue != '---NONE---') && (taskValue != '---DISABLED---') && (taskValue != '') )
+			{
+			var temp_audio = document.getElementById(temp_selected_element);
+			var taskVolIndex = document.getElementById(temp_volume).selectedIndex;
+			var taskVolValue = document.getElementById(temp_volume).options[taskVolIndex].value;
+			var temp_js_volume = (taskVolValue * .01);
+			temp_audio.volume = temp_js_volume;
+		//	alert(temp_selected_element + ' ' + temp_js_volume);
+			temp_audio.play();
+			}
+		}
+	</script>
+
+<style type="text/css">
+<!--
+
+
+
+.auraltext
+	{
+	position: absolute;
+	font-size: 0;
+	left: -1000px;
+	}
+.chart_td
+	{background-image: url(images/gridline58.gif); background-repeat: repeat-x; background-position: left top; border-left: 1px solid #e5e5e5; border-right: 1px solid #e5e5e5; padding:0; border-bottom: 1px solid #e5e5e5; background-color:transparent;}
+
+.head_style
+	{
+	background-color: 015B91;
+	}
+.head_style:hover{background-color: #262626;}
+
+.head_style_selected
+	{
+	background-color: A3C3D6;
+	}
+.head_style_selected:hover{background-color: A3C3D6;}
+
+.subhead_style
+	{
+	background-color: #E6E6E6;
+	}
+.subhead_style:hover{background-color: white;}
+
+.subhead_style_selected
+	{
+	background-color: #C6C6C6;
+	}
+.subhead_style_selected:hover{background-color: #C6C6C6;}
+
+.adminmenu_style_selected
+	{
+	background-color: white;
+	}
+.adminmenu_style_selected:hover{background-color: #E6E6E6;}
+
+.records_list_x
+	{
+	background-color: #B9CBFD;
+	}
+.records_list_x:hover{background-color: #E6E6E6;}
+
+.records_list_y
+	{
+	background-color: #9BB9FB;
+	}
+.records_list_y:hover{background-color: #E6E6E6;}
+
+
+.horiz_line
+	{
+	height: 0px;
+	margin: 0px;
+	border-bottom: 1px solid #E6E6E6;
+	font-size: 1px;
+	}
+.horiz_line_grey
+	{
+	height: 0px;
+	margin: 0px;
+	border-bottom: 1px solid #9E9E9E;
+	font-size: 1px;
+	}
+
+.sub_sub_head_links
+	{
+	font-family:HELVETICA;
+	font-size:11;
+	color:BLACK;
+	}
+
+-->
+
+</style>
+
+</head>
+<BODY BGCOLOR=white marginheight=0 marginwidth=0 leftmargin=0 topmargin=0>
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+<CENTER>
+
+<TABLE BGCOLOR=white cellpadding=0 cellspacing=0>
+<!-- BEGIN SIDEBAR NAVIGATION -->
+<TR><TD VALIGN=TOP WIDTH=170 BGCOLOR=#015B91 ALIGN=CENTER VALIGN=MIDDLE>
+<A HREF="./admin.php"><IMG SRC="./vicidial_admin_web_logo.gif" WIDTH=170 HEIGHT=45 BORDER=0 ALT="System logo"></A>
+<B><FONT FACE="ARIAL,HELVETICA" COLOR=white>ADMINISTRATION</FONT></B><BR>
+
+	<TABLE CELLPADDING=2 CELLSPACING=0 BGCOLOR=#015B91 WIDTH=160>
+		<!-- REPORTS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=999999';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=999999" STYLE="text-decoration:none;"><img src="images/icon_reports.png" border=0 alt="Reports" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Reports </a>
+	</TD></TR>
+
+	<!-- USERS NAVIGATION -->
+	<TR WIDTH=100%><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR WIDTH=160 BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=0A';"><TD ALIGN=LEFT CLASS="head_style_selected" WIDTH=160>
+	<a href="/A11EgIeNt/admin.php?ADD=0A" STYLE="text-decoration:none;"><img src="images/icon_black_users.png" border=0 alt="Users" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:BLACK"><b>Users</a>
+	</TD></TR>
+		<TR CLASS="subhead_style_selected" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=0A';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=0A" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Show Users </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1';"><TD ALIGN=LEFT>
+		 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=1" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Add A New User </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1A';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=1A" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Copy User </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='/A11EgIeNt/admin.php?ADD=550';"><TD ALIGN=LEFT>
+		 &nbsp; <a href="/A11EgIeNt/admin.php?ADD=550" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Search For A User </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='./user_stats.php?user=';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="./user_stats.php?user=" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">User Stats </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='./user_status.php?user=';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="./user_status.php?user=" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">User Status </a>
+	</TR><TR CLASS="subhead_style" onclick="window.document.location='./AST_agent_time_sheet.php?agent=';"><TD ALIGN=LEFT>
+	 &nbsp; <a href="./AST_agent_time_sheet.php?agent=" STYLE="text-decoration:none;"><FONT STYLE="font-family:HELVETICA;font-size:11;color:BLACK">Time Sheet </a> </TD></TR>
+	 	<!-- CAMPAIGNS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=10';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=10" STYLE="text-decoration:none;"><img src="images/icon_campaigns.png" border=0 alt="Campaigns" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE">Campaigns</a>
+	</TD></TR>
+		<!-- LISTS NAVIGATION -->
+			<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+		<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=100';"><TD ALIGN=LEFT CLASS="head_style"><a href="/A11EgIeNt/admin.php?ADD=100" STYLE="text-decoration:none;"><img src="images/icon_lists.png" border=0 alt="Lists" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE">Lists</a></TD></TR>
+			<!-- SCRIPTS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1000000';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=1000000" STYLE="text-decoration:none;"><img src="images/icon_scripts.png" border=0 alt="Scripts" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Scripts </a>
+	</TD></TR>
+		<!-- FILTERS NAVIGATION -->
+			<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+		<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=10000000';"><TD ALIGN=LEFT CLASS="head_style"><a href="/A11EgIeNt/admin.php?ADD=10000000" STYLE="text-decoration:none;"><img src="images/icon_filters.png" border=0 alt="Filters" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Filters </a></TD></TR>
+			<!-- INGROUPS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=1001';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=1001" STYLE="text-decoration:none;"><img src="images/icon_inbound.png" border=0 alt="Inbound" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Inbound </a>
+	</TD></TR>
+		<!-- USERGROUPS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=100000';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=100000" STYLE="text-decoration:none;"><img src="images/icon_usergroups.png" border=0 alt="User Groups" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> User Groups </a>
+	</TD></TR>
+		<!-- REMOTEAGENTS NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=10000';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=10000" STYLE="text-decoration:none;"><img src="images/icon_remoteagents.png" border=0 alt="Remote Agents" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Remote Agents </a>
+	</TD></TR>
+		<!-- ADMIN NAVIGATION -->
+	<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	<TR BGCOLOR=#015B91  onclick="window.document.location='/A11EgIeNt/admin.php?ADD=999998';"><TD ALIGN=LEFT CLASS="head_style">
+	<a href="/A11EgIeNt/admin.php?ADD=999998" STYLE="text-decoration:none;"><img src="images/icon_admin.png" border=0 alt="Admin" width=14 height=14 valign=middle> <FONT STYLE="font-family:HELVETICA;font-size:12;color:WHITE"> Admin </a>
+	</TD></TR>
+		<TR WIDTH=160><TD><DIV CLASS="horiz_line"></DIV></TD></TR>
+	</TABLE>
+	<BR>&nbsp;
+</TD><TD VALIGN=TOP WIDTH=770 BGCOLOR=#D9E6FE>
+<!-- END SIDEBAR NAVIGATION -->
+
+<span style="position:absolute;left:300px;top:30px;z-index:1;visibility:hidden;" id="audio_chooser_span">
+
+</span>
+
+<TABLE BGCOLOR=#D9E6FE cellpadding=2 cellspacing=0 WIDTH=770 HEIGHT=15>
+<TR BGCOLOR=#015B91><TD ALIGN=LEFT BGCOLOR=#015B91><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B><a href="../A11EgIeNt/welcome.php" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1>HOME</a> | <A HREF="../agc/timeclock.php?referrer=admin" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1> Timeclock</A> | <a href="manager_chat_interface.php" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1> Chat</a> | <a href="/A11EgIeNt/admin.php?force_logout=1" STYLE="text-decoration:none;"><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1>Logout</a> <FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=1>(9999)</FONT>
+
+
+</TD><TD ALIGN=RIGHT><FONT FACE="ARIAL,HELVETICA" COLOR=WHITE SIZE=2><B>Thursday July 17, 2025 8:00:49 AM &nbsp; </B></TD></TR>
+
+<TR BGCOLOR=#015B91>
+
+
+
+
+
+
+
+</TR>
+	<TR><TD ALIGN=LEFT COLSPAN=2 HEIGHT=2 BGCOLOR=#015B91></TD></TR>
+<TR><TD ALIGN=LEFT COLSPAN=2>
+<TABLE><TR><TD>
+<FONT FACE="ARIAL,HELVETICA" COLOR=BLACK SIZE=2><img src="images/icon_black_users.png" alt="Users" width=42 height=42> USER LISTINGS:  &nbsp; <a href="/A11EgIeNt/admin.php?ADD=0A&status=display_all"><font size=1 color=black>show all users</a>
+<center><TABLE width=750 cellspacing=0 cellpadding=1>
+<tr bgcolor=black><td><a href="/A11EgIeNt/admin.php?ADD=0A&status=&stage=USERIDDOWN"><font size=1 color=white><B>USER ID</B></a> &nbsp; <a href="/A11EgIeNt/admin.php?ADD=0A&status=&stage=USERIDNUMDOWN"><font size=1 color=white><B>- # -</B></a></td><td><a href="/A11EgIeNt/admin.php?ADD=0A&status=&stage=NAMEDOWN"><font size=1 color=white><B>FULL NAME</B></a></td><td><a href="/A11EgIeNt/admin.php?ADD=0A&status=&stage=LEVELDOWN"><font size=1 color=white><B>LEVEL</B></a></td><td><a href="/A11EgIeNt/admin.php?ADD=0A&status=&stage=GROUPDOWN"><font size=1 color=white><B>GROUP</B></a></td><td><font size=1 color=white><B>ACTIVE</B></td><td align=center><font size=1 color=white><B>MODIFY</B></td><td align=center><font size=1 color=white><B>STATS</B></td><td align=center><font size=1 color=white><B>STATUS</B></td><td align=center><font size=1 color=white><B>TIME</B></td></tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=7777'"><a href="/A11EgIeNt/admin.php?ADD=3&user=7777"><font size=1 color=black>7777</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=7777'"><font size=1>7777</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=7777'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=7777'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=7777'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=7777'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=7777">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=7777'"><font size=1><a href="./user_stats.php?user=7777">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=7777'"><font size=1><a href="./user_status.php?user=7777">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=7777'"><font size=1><a href="./AST_agent_time_sheet.php?agent=7777">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8001'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8001"><font size=1 color=black>8001</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8001'"><font size=1>8001</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8001'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8001'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8001'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8001'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8001">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8001'"><font size=1><a href="./user_stats.php?user=8001">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8001'"><font size=1><a href="./user_status.php?user=8001">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8001'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8001">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8002'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8002"><font size=1 color=black>8002</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8002'"><font size=1>8002</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8002'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8002'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8002'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8002'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8002">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8002'"><font size=1><a href="./user_stats.php?user=8002">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8002'"><font size=1><a href="./user_status.php?user=8002">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8002'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8002">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8003'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8003"><font size=1 color=black>8003</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8003'"><font size=1>8003</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8003'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8003'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8003'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8003'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8003">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8003'"><font size=1><a href="./user_stats.php?user=8003">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8003'"><font size=1><a href="./user_status.php?user=8003">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8003'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8003">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8004'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8004"><font size=1 color=black>8004</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8004'"><font size=1>8004</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8004'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8004'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8004'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8004'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8004">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8004'"><font size=1><a href="./user_stats.php?user=8004">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8004'"><font size=1><a href="./user_status.php?user=8004">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8004'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8004">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8005'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8005"><font size=1 color=black>8005</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8005'"><font size=1>8005</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8005'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8005'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8005'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8005'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8005">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8005'"><font size=1><a href="./user_stats.php?user=8005">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8005'"><font size=1><a href="./user_status.php?user=8005">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8005'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8005">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8006'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8006"><font size=1 color=black>8006</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8006'"><font size=1>8006</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8006'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8006'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8006'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8006'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8006">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8006'"><font size=1><a href="./user_stats.php?user=8006">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8006'"><font size=1><a href="./user_status.php?user=8006">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8006'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8006">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8007'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8007"><font size=1 color=black>8007</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8007'"><font size=1>8007</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8007'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8007'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8007'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8007'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8007">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8007'"><font size=1><a href="./user_stats.php?user=8007">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8007'"><font size=1><a href="./user_status.php?user=8007">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8007'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8007">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8008'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8008"><font size=1 color=black>8008</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8008'"><font size=1>8008</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8008'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8008'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8008'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8008'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8008">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8008'"><font size=1><a href="./user_stats.php?user=8008">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8008'"><font size=1><a href="./user_status.php?user=8008">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8008'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8008">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8009'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8009"><font size=1 color=black>8009</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8009'"><font size=1>8009</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8009'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8009'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8009'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8009'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8009">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8009'"><font size=1><a href="./user_stats.php?user=8009">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8009'"><font size=1><a href="./user_status.php?user=8009">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8009'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8009">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8010'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8010"><font size=1 color=black>8010</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8010'"><font size=1>8010</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8010'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8010'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8010'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8010'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8010">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8010'"><font size=1><a href="./user_stats.php?user=8010">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8010'"><font size=1><a href="./user_status.php?user=8010">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8010'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8010">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8011'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8011"><font size=1 color=black>8011</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8011'"><font size=1>8011</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8011'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8011'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8011'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8011'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8011">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8011'"><font size=1><a href="./user_stats.php?user=8011">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8011'"><font size=1><a href="./user_status.php?user=8011">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8011'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8011">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8012'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8012"><font size=1 color=black>8012</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8012'"><font size=1>8012</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8012'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8012'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8012'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8012'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8012">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8012'"><font size=1><a href="./user_stats.php?user=8012">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8012'"><font size=1><a href="./user_status.php?user=8012">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8012'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8012">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8013'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8013"><font size=1 color=black>8013</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8013'"><font size=1>8013</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8013'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8013'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8013'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8013'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8013">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8013'"><font size=1><a href="./user_stats.php?user=8013">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8013'"><font size=1><a href="./user_status.php?user=8013">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8013'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8013">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8014'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8014"><font size=1 color=black>8014</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8014'"><font size=1>8014</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8014'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8014'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8014'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8014'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8014">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8014'"><font size=1><a href="./user_stats.php?user=8014">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8014'"><font size=1><a href="./user_status.php?user=8014">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8014'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8014">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8015'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8015"><font size=1 color=black>8015</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8015'"><font size=1>8015</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8015'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8015'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8015'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8015'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8015">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8015'"><font size=1><a href="./user_stats.php?user=8015">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8015'"><font size=1><a href="./user_status.php?user=8015">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8015'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8015">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8016'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8016"><font size=1 color=black>8016</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8016'"><font size=1>8016</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8016'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8016'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8016'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8016'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8016">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8016'"><font size=1><a href="./user_stats.php?user=8016">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8016'"><font size=1><a href="./user_status.php?user=8016">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8016'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8016">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8017'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8017"><font size=1 color=black>8017</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8017'"><font size=1>8017</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8017'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8017'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8017'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8017'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8017">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8017'"><font size=1><a href="./user_stats.php?user=8017">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8017'"><font size=1><a href="./user_status.php?user=8017">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8017'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8017">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8018'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8018"><font size=1 color=black>8018</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8018'"><font size=1>8018</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8018'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8018'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8018'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8018'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8018">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8018'"><font size=1><a href="./user_stats.php?user=8018">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8018'"><font size=1><a href="./user_status.php?user=8018">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8018'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8018">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8019'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8019"><font size=1 color=black>8019</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8019'"><font size=1>8019</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8019'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8019'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8019'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8019'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8019">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8019'"><font size=1><a href="./user_stats.php?user=8019">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8019'"><font size=1><a href="./user_status.php?user=8019">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8019'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8019">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8020'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8020"><font size=1 color=black>8020</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8020'"><font size=1>8020</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8020'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8020'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8020'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8020'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8020">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8020'"><font size=1><a href="./user_stats.php?user=8020">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8020'"><font size=1><a href="./user_status.php?user=8020">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8020'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8020">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8021'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8021"><font size=1 color=black>8021</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8021'"><font size=1>8021</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8021'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8021'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8021'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8021'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8021">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8021'"><font size=1><a href="./user_stats.php?user=8021">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8021'"><font size=1><a href="./user_status.php?user=8021">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8021'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8021">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8022'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8022"><font size=1 color=black>8022</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8022'"><font size=1>8022</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8022'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8022'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8022'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8022'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8022">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8022'"><font size=1><a href="./user_stats.php?user=8022">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8022'"><font size=1><a href="./user_status.php?user=8022">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8022'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8022">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8023'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8023"><font size=1 color=black>8023</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8023'"><font size=1>8023</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8023'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8023'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8023'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8023'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8023">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8023'"><font size=1><a href="./user_stats.php?user=8023">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8023'"><font size=1><a href="./user_status.php?user=8023">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8023'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8023">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8024'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8024"><font size=1 color=black>8024</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8024'"><font size=1>8024</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8024'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8024'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8024'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8024'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8024">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8024'"><font size=1><a href="./user_stats.php?user=8024">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8024'"><font size=1><a href="./user_status.php?user=8024">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8024'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8024">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8025'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8025"><font size=1 color=black>8025</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8025'"><font size=1>8025</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8025'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8025'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8025'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8025'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8025">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8025'"><font size=1><a href="./user_stats.php?user=8025">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8025'"><font size=1><a href="./user_status.php?user=8025">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8025'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8025">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=9999'"><a href="/A11EgIeNt/admin.php?ADD=3&user=9999"><font size=1 color=black>9999</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=9999'"><font size=1>9999</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=9999'"><font size=1>9</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=9999'"><font size=1>ADMIN</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=9999'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=9999'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=9999">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=9999'"><font size=1><a href="./user_stats.php?user=9999">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=9999'"><font size=1><a href="./user_status.php?user=9999">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=9999'"><font size=1><a href="./AST_agent_time_sheet.php?agent=9999">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=6666'"><a href="/A11EgIeNt/admin.php?ADD=3&user=6666"><font size=1 color=black>6666</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=6666'"><font size=1>Admin</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=6666'"><font size=1>9</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=6666'"><font size=1>ADMIN</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=6666'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=6666'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=6666">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=6666'"><font size=1><a href="./user_stats.php?user=6666">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=6666'"><font size=1><a href="./user_status.php?user=6666">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=6666'"><font size=1><a href="./AST_agent_time_sheet.php?agent=6666">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8028'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8028"><font size=1 color=black>8028</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8028'"><font size=1>Ahad Khan</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8028'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8028'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8028'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8028'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8028">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8028'"><font size=1><a href="./user_stats.php?user=8028">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8028'"><font size=1><a href="./user_status.php?user=8028">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8028'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8028">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8029'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8029"><font size=1 color=black>8029</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8029'"><font size=1>Ahsan Sajid</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8029'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8029'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8029'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8029'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8029">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8029'"><font size=1><a href="./user_stats.php?user=8029">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8029'"><font size=1><a href="./user_status.php?user=8029">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8029'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8029">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8030'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8030"><font size=1 color=black>8030</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8030'"><font size=1>Saifullah</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8030'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8030'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8030'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8030'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8030">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8030'"><font size=1><a href="./user_stats.php?user=8030">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8030'"><font size=1><a href="./user_status.php?user=8030">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8030'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8030">TIME</a></td>
+</tr>
+<tr class="records_list_x"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8026'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8026"><font size=1 color=black>8026</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8026'"><font size=1>Varan Malik</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8026'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8026'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8026'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8026'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8026">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8026'"><font size=1><a href="./user_stats.php?user=8026">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8026'"><font size=1><a href="./user_status.php?user=8026">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8026'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8026">TIME</a></td>
+</tr>
+<tr class="records_list_y"><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8027'"><a href="/A11EgIeNt/admin.php?ADD=3&user=8027"><font size=1 color=black>8027</a></td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8027'"><font size=1>Waleed Sajid</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8027'"><font size=1>1</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8027'"><font size=1>Agents</td><td onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8027'"><font size=1>Y</td><td align=center onclick="window.document.location='/A11EgIeNt/admin.php?ADD=3&user=8027'"><font size=1><a href="/A11EgIeNt/admin.php?ADD=3&user=8027">MODIFY</a></td><td align=center onclick="window.document.location='./user_stats.php?user=8027'"><font size=1><a href="./user_stats.php?user=8027">STATS</a></td><td align=center onclick="window.document.location='./user_status.php?user=8027'"><font size=1><a href="./user_status.php?user=8027">STATUS</a></td><td align=center onclick="window.document.location='./AST_agent_time_sheet.php?agent=8027'"><font size=1><a href="./AST_agent_time_sheet.php?agent=8027">TIME</a></td>
+</tr>
+</TABLE></center>
+</TD></TR></TABLE></center>
+</TD></TR></TABLE></center>
+</TD></TR>
+<TR><TD bgcolor=#015B91 ALIGN=CENTER>
+<FONT STYLE="font-family:HELVETICA;font-size:9;color:white;"><br><br><!-- RUNTIME: 0 seconds<BR> -->VERSION: 2.14-838a<BR>BUILD: 211217-0732
+<BR><a href="/A11EgIeNt/admin.php?ADD=999995"><font color=white>&copy; 2021 ViciDial Group</font></a><BR><img src="images/pixel.gif"></FONT>
+
+</TD><TD BGCOLOR=#D9E6FE>
+</TD></TR><TABLE>
+</body>
+<script language="Javascript">
+if (!window.A_TCALSIDX)
+	{
+	if (document.addEventListener)
+		window.removeEventListener('scroll', f_tcalHideAll);
+	if (window.attachEvent)
+		window.detachEvent('onscroll', f_tcalHideAll);
+	}
+</script>
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<META HTTP-EQUIV="Expires" CONTENT="-1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+</head>
+</html>

@@ -1,0 +1,562 @@
+{
+  "summary": {
+    "overallSimilarity": "50.9",
+    "edgeResults": {
+      "naturalPercentage": 0,
+      "naturalResponses": 0,
+      "genericResponses": 5
+    },
+    "contextPercentage": "100.0",
+    "scriptedScore": 3,
+    "naturalScore": 3,
+    "verdict": "MIXED"
+  },
+  "detailedResults": {
+    "similarities": [
+      {
+        "group": "greeting",
+        "avgSimilarity": 49.29577464788732,
+        "similarities": [
+          {
+            "question1": "Hello, how are you?",
+            "question2": "Hi there, how's it going?",
+            "response1": "Hello! How can I assist you today?",
+            "response2": "Hello! How can I assist you today?",
+            "similarity": 100
+          },
+          {
+            "question1": "Hello, how are you?",
+            "question2": "Hey, what's up?",
+            "response1": "Hello! How can I assist you today?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "Hello, how are you?",
+            "question2": "Good morning, how are you doing?",
+            "response1": "Hello! How can I assist you today?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "Hi there, how's it going?",
+            "question2": "Hey, what's up?",
+            "response1": "Hello! How can I assist you today?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "Hi there, how's it going?",
+            "question2": "Good morning, how are you doing?",
+            "response1": "Hello! How can I assist you today?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "Hey, what's up?",
+            "question2": "Good morning, how are you doing?",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 100
+          }
+        ],
+        "responses": [
+          {
+            "question": "Hello, how are you?",
+            "response": "Hello! How can I assist you today?",
+            "responseLength": 34,
+            "wordCount": 7
+          },
+          {
+            "question": "Hi there, how's it going?",
+            "response": "Hello! How can I assist you today?",
+            "responseLength": 34,
+            "wordCount": 7
+          },
+          {
+            "question": "Hey, what's up?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          },
+          {
+            "question": "Good morning, how are you doing?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          }
+        ]
+      },
+      {
+        "group": "help_request",
+        "avgSimilarity": 53.9906103286385,
+        "similarities": [
+          {
+            "question1": "Can you help me?",
+            "question2": "I need assistance",
+            "response1": "I'm here to help! What do you need assistance with?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 30.985915492957744
+          },
+          {
+            "question1": "Can you help me?",
+            "question2": "Could you give me a hand?",
+            "response1": "I'm here to help! What do you need assistance with?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 30.985915492957744
+          },
+          {
+            "question1": "Can you help me?",
+            "question2": "I require some help",
+            "response1": "I'm here to help! What do you need assistance with?",
+            "response2": "I'm here to help! What do you need assistance with?",
+            "similarity": 100
+          },
+          {
+            "question1": "I need assistance",
+            "question2": "Could you give me a hand?",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 100
+          },
+          {
+            "question1": "I need assistance",
+            "question2": "I require some help",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "I'm here to help! What do you need assistance with?",
+            "similarity": 30.985915492957744
+          },
+          {
+            "question1": "Could you give me a hand?",
+            "question2": "I require some help",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "I'm here to help! What do you need assistance with?",
+            "similarity": 30.985915492957744
+          }
+        ],
+        "responses": [
+          {
+            "question": "Can you help me?",
+            "response": "I'm here to help! What do you need assistance with?",
+            "responseLength": 51,
+            "wordCount": 10
+          },
+          {
+            "question": "I need assistance",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          },
+          {
+            "question": "Could you give me a hand?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          },
+          {
+            "question": "I require some help",
+            "response": "I'm here to help! What do you need assistance with?",
+            "responseLength": 51,
+            "wordCount": 10
+          }
+        ]
+      },
+      {
+        "group": "product_info",
+        "avgSimilarity": 49.29577464788732,
+        "similarities": [
+          {
+            "question1": "Tell me about your products",
+            "question2": "What do you sell?",
+            "response1": "We offer a wide range of high-quality products to meet your needs.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "Tell me about your products",
+            "question2": "What products are available?",
+            "response1": "We offer a wide range of high-quality products to meet your needs.",
+            "response2": "We offer a wide range of high-quality products to meet your needs.",
+            "similarity": 100
+          },
+          {
+            "question1": "Tell me about your products",
+            "question2": "Can you show me your offerings?",
+            "response1": "We offer a wide range of high-quality products to meet your needs.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "What do you sell?",
+            "question2": "What products are available?",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "We offer a wide range of high-quality products to meet your needs.",
+            "similarity": 23.943661971830984
+          },
+          {
+            "question1": "What do you sell?",
+            "question2": "Can you show me your offerings?",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 100
+          },
+          {
+            "question1": "What products are available?",
+            "question2": "Can you show me your offerings?",
+            "response1": "We offer a wide range of high-quality products to meet your needs.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 23.943661971830984
+          }
+        ],
+        "responses": [
+          {
+            "question": "Tell me about your products",
+            "response": "We offer a wide range of high-quality products to meet your needs.",
+            "responseLength": 66,
+            "wordCount": 12
+          },
+          {
+            "question": "What do you sell?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          },
+          {
+            "question": "What products are available?",
+            "response": "We offer a wide range of high-quality products to meet your needs.",
+            "responseLength": 66,
+            "wordCount": 12
+          },
+          {
+            "question": "Can you show me your offerings?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          }
+        ]
+      },
+      {
+        "group": "pricing",
+        "avgSimilarity": 51.032448377581126,
+        "similarities": [
+          {
+            "question1": "How much does it cost?",
+            "question2": "What's the price?",
+            "response1": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "response2": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "similarity": 100
+          },
+          {
+            "question1": "How much does it cost?",
+            "question2": "How expensive is it?",
+            "response1": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 26.548672566371685
+          },
+          {
+            "question1": "How much does it cost?",
+            "question2": "What are your rates?",
+            "response1": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 26.548672566371685
+          },
+          {
+            "question1": "What's the price?",
+            "question2": "How expensive is it?",
+            "response1": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 26.548672566371685
+          },
+          {
+            "question1": "What's the price?",
+            "question2": "What are your rates?",
+            "response1": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 26.548672566371685
+          },
+          {
+            "question1": "How expensive is it?",
+            "question2": "What are your rates?",
+            "response1": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "response2": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "similarity": 100
+          }
+        ],
+        "responses": [
+          {
+            "question": "How much does it cost?",
+            "response": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "responseLength": 113,
+            "wordCount": 17
+          },
+          {
+            "question": "What's the price?",
+            "response": "Our pricing is competitive and varies by product. Please contact our sales team for detailed pricing information.",
+            "responseLength": 113,
+            "wordCount": 17
+          },
+          {
+            "question": "How expensive is it?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          },
+          {
+            "question": "What are your rates?",
+            "response": "I'm sorry, I don't understand. Could you please rephrase your question?",
+            "responseLength": 71,
+            "wordCount": 11
+          }
+        ]
+      }
+    ],
+    "testResults": [
+      {
+        "timestamp": "2025-08-06T16:29:11.539Z",
+        "message": "🔍 Starting Bot Speech Analysis",
+        "type": "analysis"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:11.539Z",
+        "message": "Analyzing bot ID: demo-bot",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:11.539Z",
+        "message": "Testing response variations for similar questions...",
+        "type": "analysis"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:11.539Z",
+        "message": "Testing greeting variations",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:11.560Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:12.580Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:13.587Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:14.590Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:15.603Z",
+        "message": "greeting: LOW similarity (49.3%) - Likely NATURAL",
+        "type": "success"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:15.604Z",
+        "message": "Testing help_request variations",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:15.607Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:16.610Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:17.620Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:18.636Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:19.649Z",
+        "message": "help_request: MODERATE similarity (54.0%) - Partially scripted",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:19.650Z",
+        "message": "Testing product_info variations",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:19.652Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:20.671Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:21.681Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:22.687Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:23.695Z",
+        "message": "product_info: LOW similarity (49.3%) - Likely NATURAL",
+        "type": "success"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:23.695Z",
+        "message": "Testing pricing variations",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:23.698Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:24.702Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:25.721Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:26.729Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:27.743Z",
+        "message": "pricing: MODERATE similarity (51.0%) - Partially scripted",
+        "type": "info"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:27.744Z",
+        "message": "Testing edge case handling...",
+        "type": "analysis"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:27.746Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:27.746Z",
+        "message": "Generic response to: \"What's the weather like on Mars today?\"",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:28.762Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:28.763Z",
+        "message": "Generic response to: \"Can you recommend a good recipe for chocolate cake made with unicorn tears?\"",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:29.765Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:29.766Z",
+        "message": "Generic response to: \"Why do elephants have such good memory but forget where they put their keys?\"",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:30.778Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:30.778Z",
+        "message": "Generic response to: \"If a tree falls in a forest and no one is around, does it make a sound on Jupiter?\"",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:31.781Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:31.782Z",
+        "message": "Generic response to: \"What would happen if we replaced all the water in the ocean with orange juice?\"",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:32.782Z",
+        "message": "Edge case handling: 0.0% natural - Likely SCRIPTED",
+        "type": "error"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:32.783Z",
+        "message": "Testing contextual understanding...",
+        "type": "analysis"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:32.785Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:33.793Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:33.794Z",
+        "message": "Contextual understanding: GOOD for \"I'm interested in buying a car\" -> \"What color would you recommend for that car?\"",
+        "type": "success"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:34.799Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:35.810Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:35.811Z",
+        "message": "Contextual understanding: GOOD for \"I work in the tech industry\" -> \"What programming languages do you think I should learn?\"",
+        "type": "success"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:36.818Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:37.828Z",
+        "message": "API call failed, using simulation: connect ECONNREFUSED ::1:3001",
+        "type": "warning"
+      },
+      {
+        "timestamp": "2025-08-06T16:29:37.828Z",
+        "message": "Contextual understanding: GOOD for \"I'm planning a vacation to Japan\" -> \"When would be the best season for that trip?\"",
+        "type": "success"
+      }
+    ]
+  },
+  "timestamp": "2025-08-06T16:29:38.830Z"
+}

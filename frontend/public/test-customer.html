@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Bot Communication Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            background: #f9f9f9;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+        .message.bot {
+            background: #e3f2fd;
+            margin-left: 0;
+            margin-right: auto;
+        }
+        .message.customer {
+            background: #e8f5e8;
+            margin-left: auto;
+            margin-right: 0;
+            text-align: right;
+        }
+        .message .speaker {
+            font-weight: bold;
+            font-size: 0.8em;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .input-area button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .input-area button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .controls button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .controls button:hover {
+            background: #e9ecef;
+        }
+        .customer-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .customer-info input {
+            margin: 5px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Customer Bot Communication Test</h1>
+        <p>This page simulates a customer talking to your AI bot. You can monitor this conversation in real-time through your frontend dashboard.</p>
+        
+        <div class="customer-info">
+            <strong>Customer Information:</strong><br>
+            <input type="text" id="customerName" placeholder="Customer Name" value="John Doe">
+            <input type="text" id="customerPhone" placeholder="Phone Number" value="+1234567890">
+            <button onclick="updateCustomerInfo()">Update Info</button>
+        </div>
+        
+        <div class="status" id="status">Disconnected</div>
+        
+        <div class="controls">
+            <button onclick="connect()">Connect to Bot</button>
+            <button onclick="disconnect()">Disconnect</button>
+            <button onclick="sendPredefinedMessage('Hello, I\'m interested in your services')">Quick: Interested</button>
+            <button onclick="sendPredefinedMessage('What are your prices?')">Quick: Pricing</button>
+            <button onclick="sendPredefinedMessage('Can I speak to a human agent?')">Quick: Transfer Request</button>
+            <button onclick="sendPredefinedMessage('Thank you, goodbye')">Quick: Goodbye</button>
+        </div>
+        
+        <div class="chat-container" id="chatContainer">
+            <div class="message bot">
+                <div class="speaker">System</div>
+                <div>Click "Connect to Bot" to start the conversation</div>
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Type your message as a customer..." disabled>
+            <button onclick="sendMessage()" id="sendButton" disabled>Send</button>
+        </div>
+    </div>
+
+    <script>
+        let websocket = null;
+        let sessionId = null;
+        let isConnected = false;
+
+        // DOM elements
+        const statusDiv = document.getElementById('status');
+        const chatContainer = document.getElementById('chatContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+
+        function updateStatus(message, connected = false) {
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${connected ? 'connected' : 'disconnected'}`;
+            isConnected = connected;
+            messageInput.disabled = !connected;
+            sendButton.disabled = !connected;
+        }
+
+        function addMessage(speaker, message, type = 'text') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${speaker.toLowerCase()}`;
+            
+            const speakerDiv = document.createElement('div');
+            speakerDiv.className = 'speaker';
+            speakerDiv.textContent = speaker;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.textContent = message;
+            
+            messageDiv.appendChild(speakerDiv);
+            messageDiv.appendChild(contentDiv);
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function connect() {
+            if (isConnected) return;
+
+            // Generate a session ID for this test
+            sessionId = 'test_session_' + Date.now();
+            
+            const wsUrl = `ws://localhost:8765?type=customer&session=${sessionId}`;
+            console.log('Connecting to:', wsUrl);
+            
+            updateStatus('Connecting...', false);
+            
+            try {
+                websocket = new WebSocket(wsUrl);
+                
+                websocket.onopen = function() {
+                    console.log('Connected to bot');
+                    updateStatus('Connected to Bot', true);
+                    
+                    // Send customer information
+                    updateCustomerInfo();
+                    
+                    // Clear chat
+                    chatContainer.innerHTML = '';
+                };
+                
+                websocket.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        console.log('Received:', data);
+                        
+                        switch (data.type) {
+                            case 'bot_response':
+                                addMessage('Bot', data.text, 'speech');
+                                
+                                // Play audio if available
+                                if (data.audio) {
+                                    try {
+                                        const audio = new Audio('data:audio/mp3;base64,' + data.audio);
+                                        audio.play().catch(e => console.log('Audio play failed:', e));
+                                    } catch (e) {
+                                        console.log('Audio creation failed:', e);
+                                    }
+                                }
+                                break;
+                                
+                            case 'transfer_initiated':
+                                addMessage('System', data.message, 'system');
+                                updateStatus('Transferring to human agent...', true);
+                                break;
+                                
+                            case 'error':
+                                addMessage('System', 'Error: ' + data.message, 'error');
+                                break;
+                        }
+                    } catch (e) {
+                        console.error('Error parsing message:', e);
+                    }
+                };
+                
+                websocket.onclose = function() {
+                    console.log('Disconnected from bot');
+                    updateStatus('Disconnected', false);
+                    websocket = null;
+                    sessionId = null;
+                };
+                
+                websocket.onerror = function(error) {
+                    console.error('WebSocket error:', error);
+                    updateStatus('Connection Error', false);
+                };
+                
+            } catch (error) {
+                console.error('Failed to connect:', error);
+                updateStatus('Connection Failed', false);
+            }
+        }
+
+        function disconnect() {
+            if (websocket) {
+                websocket.close();
+            }
+        }
+
+        function updateCustomerInfo() {
+            if (!isConnected || !websocket) return;
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            
+            websocket.send(JSON.stringify({
+                type: 'metadata',
+                metadata: {
+                    name: name,
+                    phone: phone,
+                    ip: 'Test IP',
+                    userAgent: navigator.userAgent
+                }
+            }));
+            
+            console.log('Updated customer info:', { name, phone });
+        }
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || !isConnected || !websocket) return;
+            
+            try {
+                websocket.send(JSON.stringify({
+                    type: 'text',
+                    text: message
+                }));
+                
+                addMessage('Customer', message, 'text');
+                messageInput.value = '';
+                
+            } catch (error) {
+                console.error('Failed to send message:', error);
+                addMessage('System', 'Failed to send message', 'error');
+            }
+        }
+
+        function sendPredefinedMessage(message) {
+            messageInput.value = message;
+            sendMessage();
+        }
+
+        // Allow Enter key to send message
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Auto-connect on page load for testing
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                console.log('Auto-connecting for testing...');
+                // connect(); // Uncomment this to auto-connect
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

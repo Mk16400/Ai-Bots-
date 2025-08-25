@@ -1,0 +1,317 @@
+2025-08-15 19:49:15:4915 [32minfo[39m: [32mVicidialService initialized with baseURL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php, adminPath: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php, agentURL: https://allegientlead.dialerhosting.com/agc/vicidial.php[39m
+2025-08-15 19:49:15:4915 [32minfo[39m: [32mVicidialApiService initialized with baseUrl: https://allegientlead.dialerhosting.com/agc, apiEndpoint: https://allegientlead.dialerhosting.com/agc/api.php, user: 9999[39m
+2025-08-15 19:49:15:4915 [32minfo[39m: [32mAudioBridgeService: AMI initialized[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[ENHANCED-BOT] Enhanced Audio Bot Service initialized[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[AMI] Initializing Asterisk Manager Interface...[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[AMI] AMI connection established and keepalive enabled[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[BOT-INTEGRATION] Bot Integration Service initialized[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[BOT-SERVICE] TTS Service initialized[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[BOT-SERVICE] STT Service initialized[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[BOT-SERVICE] Loaded 3 scripts into library[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[BOT-SERVICE] Enhanced Bot Service initialized successfully[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[BOT-SERVICE] AMI event handlers configured[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[CUSTOMER-COMM] WebSocket server running on port 8765[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[CUSTOMER-COMM] Customer Communication Service initialized[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[VICIDIAL-BRIDGE] Audio WebSocket server running on port 8766[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[VICIDIAL-BRIDGE] ViciDial Audio Bridge Service initialized[39m
+[VICIDIAL-SERVICE] Using REAL Vicidial service
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[VICIDIAL-LIVE-AUDIO] Initializing AMI connection for live audio...[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[VICIDIAL-LIVE-AUDIO] AMI connection established for live audio service[39m
+2025-08-15 19:49:16:4916 [32minfo[39m: [32m[VICIDIAL-LIVE-AUDIO] Vicidial Live Audio Service initialized[39m
+🔧 [SYSTEM] Initializing AMI for call bridging (logs suppressed)...
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mFirebase initialized using service account JSON file[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mFirebase initialized successfully[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mGoogle Cloud services initialized successfully[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mAlphonic Bots Backend Server started on http://localhost:5000[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mEnvironment: development[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mHealth check: http://localhost:5000/api/health[39m
+19:49:17 [32m[32minfo[32m[39m: [32m[32m🔧 Server started, initializing Bot Activation System...[32m[39m
+19:49:17 [32m[32minfo[32m[39m: [32m[32m🔧 Initializing Bot Activation System...[32m[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mInitializing bot assignments from database...[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mTTS audio cache directory initialized[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mAudio bridge directory initialized[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32m[VICIDIAL-LIVE-AUDIO] 🚀 Connected to AMI - Bot audio is now live-enabled[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32m[AMI] Connected to Asterisk Manager Interface[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32m[VICIDIAL-BRIDGE] ✅ Connected to Asterisk AMI for audio bridging[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32mAudioBridgeService: Connected to Asterisk AMI[39m
+2025-08-15 19:49:17:4917 [32minfo[39m: [32m[VICIDIAL-BRIDGE] Audio directories initialized[39m
+2025-08-15 19:49:19:4919 [32minfo[39m: [32mLoaded assignment: Agent 8027 → Bot xK8gvIrAXFMurDVNVYm2[39m
+2025-08-15 19:49:19:4919 [32minfo[39m: [32m✅ Bot assignments initialized: 1 active assignments loaded[39m
+19:49:19 [32m[32minfo[32m[39m: [32m[32m🔧 Bot assignments loaded from database successfully[32m[39m
+2025-08-15 19:49:19:4919 [32minfo[39m: [32mStarting dialer level monitoring with 30000ms interval[39m
+19:49:19 [32m[32minfo[32m[39m: [32m[32m🔧 Dialer level monitoring started with 30s interval[32m[39m
+19:49:19 [32m[32minfo[32m[39m: [32m[32m🔧 Starting real-time agent monitoring (every 10 seconds)[32m[39m
+19:49:19 [32m[32minfo[32m[39m: [32m[32m🔧 Real-time agent monitoring started[32m[39m
+19:49:19 [32m[32minfo[32m[39m: [32m[32m🔧 Starting Python Vosk WebSocket server...[32m[39m
+19:49:20 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:ReadDataFiles():model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2[32m[39m
+[32m[32mLOG (VoskAPI:ReadDataFiles():model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10[32m[39m
+19:49:20 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.[32m[39m
+[32m[32mLOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.[32m[39m
+19:49:20 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:ReadDataFiles():model.cc:248) Loading i-vector extractor from models\vosk-model-small-en-us-0.15/ivector/final.ie[32m[39m
+19:49:20 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor[32m[39m
+19:49:20 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:204) Done.[32m[39m
+19:49:20 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:ReadDataFiles():model.cc:282) Loading HCL and G from models\vosk-model-small-en-us-0.15/graph/HCLr.fst models\vosk-model-small-en-us-0.15/graph/Gr.fst[32m[39m
+19:49:21 [32m[32minfo[32m[39m: [32m[32m🔧 [PYTHON-VOSK-MODEL] LOG (VoskAPI:ReadDataFiles():model.cc:308) Loading winfo models\vosk-model-small-en-us-0.15/graph/phones/word_boundary.int[32m[39m
+19:50:09 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+19:50:19 [32m[32minfo[32m[39m: [32m[32m🔧 Python Vosk server startup detection timed out:[32m[39m
+19:50:19 [32m[32minfo[32m[39m: [32m[32m🔧 This is normal for slow model loading - STT service will connect when ready[32m[39m
+2025-08-15 19:50:20:5020 [32minfo[39m: [32mTTS Service initialized successfully[39m
+19:50:20 [32m[32minfo[32m[39m: [32m[32m🔧 TTS service initialized[32m[39m
+2025-08-15 19:50:22:5022 [32minfo[39m: [32mInitializing STT Service with Python Vosk server...[39m
+2025-08-15 19:50:23:5023 [32minfo[39m: [32mConnecting to Python Vosk server at ws://localhost:2700[39m
+2025-08-15 19:50:23:5023 [32minfo[39m: [32m✅ Connected to Python Vosk STT server successfully[39m
+2025-08-15 19:50:23:5023 [32minfo[39m: [32mSTT Service initialized successfully with Python Vosk server[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 STT service initialized[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 Initial system status[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 Bot Activation System initialized successfully[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 Enhanced Bot Assignment Endpoints Available:[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 - POST /api/quick-assign (for quick bot assignment)[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 - POST /api/bots/:botId/assign-with-activation (for detailed assignment)[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 - POST /api/force-agent-ready/:agentId (to force agent READY)[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 - GET /api/bot-activation-status (to check system status)[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 - POST /api/set-dialer-level (to set dialer level)[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 - POST /api/test-agent-ready/:agentId (to test API integration)[32m[39m
+19:50:23 [32m[32minfo[32m[39m: [32m[32m🔧 === BOT ACTIVATION SYSTEM READY ===[32m[39m
+19:51:09 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+19:52:09 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+19:53:09 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 19:54:09:549 [32minfo[39m: [32mBot created with ID: CMZKHYFABVNcgVimVdKy[39m
+2025-08-15 19:54:09:549 [32minfo[39m: [32mTest bot created: CMZKHYFABVNcgVimVdKy[39m
+19:54:09 [32m[32minfo[32m[39m: [32m[32m🔧 Quick assign request: Bot CMZKHYFABVNcgVimVdKy to Agent 8027[32m[39m
+2025-08-15 19:54:09:549 [32minfo[39m: [32mAttempting admin login with username: 9999, baseURL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php[39m
+2025-08-15 19:54:09:549 [32minfo[39m: [32mFirst validating firewall at: https://allegientlead.dialerhosting.com:81/validatefirewall.php[39m
+19:54:09 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 19:54:11:5411 [32minfo[39m: [32mFound firewall validation form, submitting...[39m
+2025-08-15 19:54:27:5427 [33mwarn[39m: [33mFirewall validation had issues, continuing with admin login:[39m
+2025-08-15 19:54:27:5427 [32minfo[39m: [32mNavigating to login page: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php[39m
+2025-08-15 19:54:32:5432 [32minfo[39m: [32mPage content length:[39m
+2025-08-15 19:54:32:5432 [32minfo[39m: [32mPage title:[39m
+2025-08-15 19:54:32:5432 [32minfo[39m: [32mAlready logged in to admin panel via HTTP auth[39m
+2025-08-15 19:54:32:5432 [32minfo[39m: [32mAdmin login successful for session: quick_assign_1755269649051[39m
+19:54:32 [32m[32minfo[32m[39m: [32m[32m🔧 Admin login successful for quick assign[32m[39m
+19:54:32 [32m[32minfo[32m[39m: [32m[32m🔧 Starting ENHANCED bot assignment: Bot CMZKHYFABVNcgVimVdKy to Agent 8027 in Campaign 001[32m[39m
+2025-08-15 19:54:33:5433 [32minfo[39m: [32mAttempting to assign bot CMZKHYFABVNcgVimVdKy to agent 8027 in campaign 001[39m
+2025-08-15 19:54:33:5433 [32minfo[39m: [32mFetching users from navigation URL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php?ADD=0A[39m
+2025-08-15 19:54:35:5435 [32minfo[39m: [32mSaved users page content for debugging, size:[39m
+2025-08-15 19:54:35:5435 [32minfo[39m: [32mParse debug info:[39m
+2025-08-15 19:54:35:5435 [32minfo[39m: [32mRetrieved 33 unique agents for session: quick_assign_1755269649051[39m
+2025-08-15 19:54:35:5435 [32minfo[39m: [32mAgents found:[39m
+2025-08-15 19:54:35:5435 [32minfo[39m: [32mAgent 8027 found in Vicidial: {"id":"8027","userId":"8027","name":"Waleed Sajid","fullName":"Waleed Sajid","level":"1","group":"Agents","userType":"agent","status":"active","active":true,"isAdmin":false}[39m
+2025-08-15 19:54:35:5435 [33mwarn[39m: [33mAgent 8027 is already assigned to bot xK8gvIrAXFMurDVNVYm2[39m
+2025-08-15 19:54:35:5435 [31merror[39m: [31mFailed to assign bot to agent: Agent 8027 is already assigned to another bot[39m
+19:54:35 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Enhanced bot assignment with aggressive activation failed[31m[39m
+19:54:35 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Quick assign failed[31m[39m
+19:55:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+19:56:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+19:57:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+19:57:12 [32m[32minfo[32m[39m: [32m[32m🔧 System status requested[32m[39m
+19:58:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 19:58:37:5837 [32minfo[39m: [32mBot created with ID: CgcnqbKSNeWJhDkafqrU[39m
+2025-08-15 19:58:37:5837 [32minfo[39m: [32mTest bot created: CgcnqbKSNeWJhDkafqrU[39m
+19:58:37 [32m[32minfo[32m[39m: [32m[32m🔧 Quick assign request: Bot CgcnqbKSNeWJhDkafqrU to Agent 8028[32m[39m
+2025-08-15 19:58:37:5837 [32minfo[39m: [32mAttempting admin login with username: 9999, baseURL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php[39m
+2025-08-15 19:58:37:5837 [32minfo[39m: [32mFirst validating firewall at: https://allegientlead.dialerhosting.com:81/validatefirewall.php[39m
+2025-08-15 19:58:38:5838 [32minfo[39m: [32mFound firewall validation form, submitting...[39m
+2025-08-15 19:58:39:5839 [32minfo[39m: [32mFirewall validation completed[39m
+2025-08-15 19:58:39:5839 [32minfo[39m: [32mNavigating to login page: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php[39m
+2025-08-15 19:58:43:5843 [32minfo[39m: [32mPage content length:[39m
+2025-08-15 19:58:43:5843 [32minfo[39m: [32mPage title:[39m
+2025-08-15 19:58:43:5843 [32minfo[39m: [32mAlready logged in to admin panel via HTTP auth[39m
+2025-08-15 19:58:43:5843 [32minfo[39m: [32mAdmin login successful for session: quick_assign_1755269917764[39m
+19:58:43 [32m[32minfo[32m[39m: [32m[32m🔧 Admin login successful for quick assign[32m[39m
+19:58:43 [32m[32minfo[32m[39m: [32m[32m🔧 Starting ENHANCED bot assignment: Bot CgcnqbKSNeWJhDkafqrU to Agent 8028 in Campaign 001[32m[39m
+2025-08-15 19:58:44:5844 [32minfo[39m: [32mAttempting to assign bot CgcnqbKSNeWJhDkafqrU to agent 8028 in campaign 001[39m
+2025-08-15 19:58:44:5844 [32minfo[39m: [32mFetching users from navigation URL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php?ADD=0A[39m
+2025-08-15 19:58:47:5847 [32minfo[39m: [32mSaved users page content for debugging, size:[39m
+2025-08-15 19:58:47:5847 [32minfo[39m: [32mParse debug info:[39m
+2025-08-15 19:58:47:5847 [32minfo[39m: [32mRetrieved 33 unique agents for session: quick_assign_1755269917764[39m
+2025-08-15 19:58:47:5847 [32minfo[39m: [32mAgents found:[39m
+2025-08-15 19:58:47:5847 [32minfo[39m: [32mAgent 8028 found in Vicidial: {"id":"8028","userId":"8028","name":"Ahad Khan","fullName":"Ahad Khan","level":"1","group":"Agents","userType":"agent","status":"active","active":true,"isAdmin":false}[39m
+2025-08-15 19:58:49:5849 [32minfo[39m: [32mBot updated: CgcnqbKSNeWJhDkafqrU[39m
+2025-08-15 19:58:49:5849 [32minfo[39m: [32m✅ Bot assignment ZY4FzJ7CG4TZMMKjjOpB created and stored in database and memory[39m
+2025-08-15 19:58:49:5849 [32minfo[39m: [32mAttempting to auto-login agent 8028 into Vicidial for bot assignment[39m
+2025-08-15 19:58:49:5849 [32minfo[39m: [32mStarting automated login for agent 8028 to campaign 001 with provided password[39m
+2025-08-15 19:58:49:5849 [32minfo[39m: [32mStep 1: Navigating to firewall URL: https://allegientlead.dialerhosting.com/agc/vicidial.php/validatefirewall.php[39m
+2025-08-15 19:58:51:5851 [32minfo[39m: [32mStep 3: Found phone login form[39m
+19:59:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 19:59:21:5921 [31merror[39m: [31mAutomated login failed for agent 8028: Navigation timeout of 30000 ms exceeded[39m
+2025-08-15 19:59:21:5921 [31merror[39m: [31mError during agent auto-login for 8028: Navigation timeout of 30000 ms exceeded[39m
+2025-08-15 19:59:21:5921 [32minfo[39m: [32mSetting agent 8028 to READY status for bot activation[39m
+2025-08-15 19:59:21:5921 [33mwarn[39m: [33mNo agent login info found for 8028. Attempting status change anyway after 15 second wait...[39m
+2025-08-15 19:59:36:5936 [32minfo[39m: [32mAttempting Vicidial API method for agent 8028[39m
+2025-08-15 19:59:36:5936 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 19:59:37:5937 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 19:59:37:5937 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+2025-08-15 19:59:37:5937 [33mwarn[39m: [33mAPI method failed for agent 8028: ERROR: agent_user is not logged in - 8028[39m
+[33m[39m
+2025-08-15 19:59:37:5937 [32minfo[39m: [32mAttempting retry methods for agent 8028 status change[39m
+2025-08-15 19:59:37:5937 [32minfo[39m: [32mAPI retry attempt 1 for agent 8028[39m
+2025-08-15 19:59:39:5939 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 19:59:40:5940 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 19:59:40:5940 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+2025-08-15 19:59:40:5940 [32minfo[39m: [32mAPI retry attempt 2 for agent 8028[39m
+2025-08-15 19:59:44:5944 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 19:59:44:5944 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 19:59:44:5944 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+2025-08-15 19:59:44:5944 [32minfo[39m: [32mAPI retry attempt 3 for agent 8028[39m
+2025-08-15 19:59:50:5950 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 19:59:51:5951 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 19:59:51:5951 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+2025-08-15 19:59:51:5951 [32minfo[39m: [32mAttempting forced re-login approach for agent 8028[39m
+2025-08-15 19:59:51:5951 [32minfo[39m: [32mStarting automated login for agent 8028 to campaign 001 with provided password[39m
+2025-08-15 19:59:51:5951 [32minfo[39m: [32mStep 1: Navigating to firewall URL: https://allegientlead.dialerhosting.com/agc/vicidial.php/validatefirewall.php[39m
+2025-08-15 19:59:53:5953 [32minfo[39m: [32mStep 3: Found phone login form[39m
+20:00:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 20:00:24:024 [31merror[39m: [31mAutomated login failed for agent 8028: Navigation timeout of 30000 ms exceeded[39m
+2025-08-15 20:00:24:024 [33mwarn[39m: [33mForced re-login failed for agent 8028:[39m
+2025-08-15 20:00:24:024 [31merror[39m: [31m❌ All retry methods failed for agent 8028[39m
+2025-08-15 20:00:24:024 [32minfo[39m: [32mBot CgcnqbKSNeWJhDkafqrU assigned to agent 8028 in campaign 001[39m
+20:00:24 [32m[32minfo[32m[39m: [32m[32m🔧 Bot assignment successful[32m[39m [Agent:8028]
+20:00:24 [32m[32minfo[32m[39m: [32m[32m🔧 Calling API to set agent 8028 to READY state[32m[39m
+2025-08-15 20:00:24:024 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:25:025 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 20:00:25:025 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+20:00:25 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: API call failed for agent 8028: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+20:00:25 [32m[32minfo[32m[39m: [32m[32m🔧 ensureAgentReady: Attempt 1 for agent 8028[32m[39m
+2025-08-15 20:00:25:025 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:26:026 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 20:00:26:026 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+20:00:26 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: ensureAgentReady: Direct API call failed for agent 8028 on attempt 1: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+[VICIDIAL-API] Resuming agent 8028
+2025-08-15 20:00:26:026 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:26:026 [32minfo[39m: [32m[VICIDIAL-API] Response for external_pause:[39m
+20:00:26 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: ensureAgentReady: API resume failed for agent 8028 on attempt 1: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+20:00:28 [32m[32minfo[32m[39m: [32m[32m🔧 ensureAgentReady: Attempt 2 for agent 8028[32m[39m
+2025-08-15 20:00:28:028 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:29:029 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 20:00:29:029 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+20:00:29 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: ensureAgentReady: Direct API call failed for agent 8028 on attempt 2: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+[VICIDIAL-API] Resuming agent 8028
+2025-08-15 20:00:29:029 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:29:029 [32minfo[39m: [32m[VICIDIAL-API] Response for external_pause:[39m
+20:00:29 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: ensureAgentReady: API resume failed for agent 8028 on attempt 2: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+20:00:31 [32m[32minfo[32m[39m: [32m[32m🔧 ensureAgentReady: Attempt 3 for agent 8028[32m[39m
+2025-08-15 20:00:31:031 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:32:032 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8028: "ERROR: agent_user is not logged in - 8028\n"[39m
+2025-08-15 20:00:32:032 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8028 to READY: ERROR: agent_user is not logged in - 8028[39m
+[31m[39m
+20:00:32 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: ensureAgentReady: Direct API call failed for agent 8028 on attempt 3: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+[VICIDIAL-API] Resuming agent 8028
+2025-08-15 20:00:32:032 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause for agent 8028 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8028&function=external_pause&value=RESUME[39m
+2025-08-15 20:00:33:033 [32minfo[39m: [32m[VICIDIAL-API] Response for external_pause:[39m
+20:00:33 [33m[33mwarn[33m[39m: [33m[33m⚠️ WARNING: ensureAgentReady: API resume failed for agent 8028 on attempt 3: ERROR: agent_user is not logged in - 8028[33m[39m
+[33m[33m[33m[39m
+20:00:35 [31m[31merror[31m[39m: [31m[31m❌ ERROR: ensureAgentReady: Failed to set agent 8028 to READY after 3 attempts[31m[39m
+20:00:35 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Agent 8028 could not be set to READY after assignment[31m[39m
+20:00:35 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Enhanced bot assignment with aggressive activation failed[31m[39m
+20:00:35 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Quick assign failed[31m[39m
+20:01:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:02:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:02:50 [32m[32minfo[32m[39m: [32m[32m🔧 System status requested[32m[39m
+20:02:50 [32m[32minfo[32m[39m: [32m[32m🔧 Quick assign request: Bot CgcnqbKSNeWJhDkafqrU to Agent 8027[32m[39m
+2025-08-15 20:02:50:250 [32minfo[39m: [32mAttempting admin login with username: 9999, baseURL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php[39m
+2025-08-15 20:02:50:250 [32minfo[39m: [32mFirst validating firewall at: https://allegientlead.dialerhosting.com:81/validatefirewall.php[39m
+2025-08-15 20:02:53:253 [32minfo[39m: [32mFound firewall validation form, submitting...[39m
+20:03:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 20:03:08:38 [33mwarn[39m: [33mFirewall validation had issues, continuing with admin login:[39m
+2025-08-15 20:03:08:38 [32minfo[39m: [32mNavigating to login page: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php[39m
+2025-08-15 20:03:11:311 [32minfo[39m: [32mPage content length:[39m
+2025-08-15 20:03:11:311 [32minfo[39m: [32mPage title:[39m
+2025-08-15 20:03:11:311 [32minfo[39m: [32mAlready logged in to admin panel via HTTP auth[39m
+2025-08-15 20:03:11:311 [32minfo[39m: [32mAdmin login successful for session: quick_assign_1755270170306[39m
+20:03:11 [32m[32minfo[32m[39m: [32m[32m🔧 Admin login successful for quick assign[32m[39m
+20:03:11 [32m[32minfo[32m[39m: [32m[32m🔧 Starting ENHANCED bot assignment: Bot CgcnqbKSNeWJhDkafqrU to Agent 8027 in Campaign 001[32m[39m
+2025-08-15 20:03:11:311 [32minfo[39m: [32mAttempting to assign bot CgcnqbKSNeWJhDkafqrU to agent 8027 in campaign 001[39m
+2025-08-15 20:03:11:311 [32minfo[39m: [32mFetching users from navigation URL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php?ADD=0A[39m
+2025-08-15 20:03:14:314 [32minfo[39m: [32mSaved users page content for debugging, size:[39m
+2025-08-15 20:03:14:314 [32minfo[39m: [32mParse debug info:[39m
+2025-08-15 20:03:14:314 [32minfo[39m: [32mRetrieved 33 unique agents for session: quick_assign_1755270170306[39m
+2025-08-15 20:03:14:314 [32minfo[39m: [32mAgents found:[39m
+2025-08-15 20:03:14:314 [32minfo[39m: [32mAgent 8027 found in Vicidial: {"id":"8027","userId":"8027","name":"Waleed Sajid","fullName":"Waleed Sajid","level":"1","group":"Agents","userType":"agent","status":"active","active":true,"isAdmin":false}[39m
+2025-08-15 20:03:14:314 [33mwarn[39m: [33mAgent 8027 is already assigned to bot xK8gvIrAXFMurDVNVYm2[39m
+2025-08-15 20:03:14:314 [31merror[39m: [31mFailed to assign bot to agent: Agent 8027 is already assigned to another bot[39m
+20:03:14 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Enhanced bot assignment with aggressive activation failed[31m[39m
+20:03:14 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Quick assign failed[31m[39m
+20:03:48 [32m[32minfo[32m[39m: [32m[32m🔧 System status requested[32m[39m
+20:03:48 [32m[32minfo[32m[39m: [32m[32m🔧 Quick assign request: Bot CgcnqbKSNeWJhDkafqrU to Agent 8027[32m[39m
+2025-08-15 20:03:48:348 [32minfo[39m: [32mAttempting admin login with username: 9999, baseURL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php[39m
+2025-08-15 20:03:48:348 [32minfo[39m: [32mFirst validating firewall at: https://allegientlead.dialerhosting.com:81/validatefirewall.php[39m
+2025-08-15 20:03:51:351 [32minfo[39m: [32mFound firewall validation form, submitting...[39m
+2025-08-15 20:03:51:351 [32minfo[39m: [32mFirewall validation completed[39m
+2025-08-15 20:03:51:351 [32minfo[39m: [32mNavigating to login page: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php[39m
+2025-08-15 20:03:56:356 [32minfo[39m: [32mPage content length:[39m
+2025-08-15 20:03:56:356 [32minfo[39m: [32mPage title:[39m
+2025-08-15 20:03:56:356 [32minfo[39m: [32mAlready logged in to admin panel via HTTP auth[39m
+2025-08-15 20:03:56:356 [32minfo[39m: [32mAdmin login successful for session: quick_assign_1755270228346[39m
+20:03:56 [32m[32minfo[32m[39m: [32m[32m🔧 Admin login successful for quick assign[32m[39m
+20:03:56 [32m[32minfo[32m[39m: [32m[32m🔧 Starting ENHANCED bot assignment: Bot CgcnqbKSNeWJhDkafqrU to Agent 8027 in Campaign 001[32m[39m
+2025-08-15 20:03:56:356 [32minfo[39m: [32mAttempting to assign bot CgcnqbKSNeWJhDkafqrU to agent 8027 in campaign 001[39m
+2025-08-15 20:03:56:356 [32minfo[39m: [32mFetching users from navigation URL: https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php/admin.php?ADD=0A[39m
+20:04:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32mSaved users page content for debugging, size:[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32mParse debug info:[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32mRetrieved 33 unique agents for session: quick_assign_1755270228346[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32mAgents found:[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32mAgent 8027 found in Vicidial: {"id":"8027","userId":"8027","name":"Waleed Sajid","fullName":"Waleed Sajid","level":"1","group":"Agents","userType":"agent","status":"active","active":true,"isAdmin":false}[39m
+2025-08-15 20:04:00:40 [33mwarn[39m: [33mAgent 8027 is already assigned to bot xK8gvIrAXFMurDVNVYm2[39m
+2025-08-15 20:04:00:40 [31merror[39m: [31mFailed to assign bot to agent: Agent 8027 is already assigned to another bot[39m
+20:04:00 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Enhanced bot assignment with aggressive activation failed[31m[39m
+20:04:00 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Quick assign failed[31m[39m
+20:04:00 [32m[32minfo[32m[39m: [32m[32m🔧 Force ready request for agent 8027[32m[39m
+20:04:00 [32m[32minfo[32m[39m: [32m[32m🔧 Forcing agent 8027 to READY status[32m[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32mForcing agent 8027 to READY state using Vicidial API[39m
+2025-08-15 20:04:00:40 [32minfo[39m: [32m[VICIDIAL-API] Making request: external_pause (RESUME) for agent 8027 | URL: https://allegientlead.dialerhosting.com/agc/api.php?source=ALPHONIC_BOT&user=9999&pass=kljKDOOytr789&agent_user=8027&function=external_pause&value=RESUME[39m
+2025-08-15 20:04:01:41 [32minfo[39m: [32m[VICIDIAL-API] Response for agent 8027: "ERROR: agent_user is not logged in - 8027\n"[39m
+2025-08-15 20:04:01:41 [31merror[39m: [31m[VICIDIAL-API] Failed to set agent 8027 to READY: ERROR: agent_user is not logged in - 8027[39m
+[31m[39m
+2025-08-15 20:04:01:41 [33mwarn[39m: [33mFailed to set agent 8027 to READY via API: ERROR: agent_user is not logged in - 8027[39m
+[33m[39m
+2025-08-15 20:04:01:41 [32minfo[39m: [32mAttempting fallback to Puppeteer method for agent 8027[39m
+2025-08-15 20:04:01:41 [31merror[39m: [31mFailed to force agent 8027 to READY: No session found for agent 8027[39m
+20:04:01 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Error forcing agent 8027 to READY[31m[39m
+20:04:01 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Force ready failed for agent 8027[31m[39m
+2025-08-15 20:04:01:41 [32minfo[39m: [32mTest bot assignment: Bot CgcnqbKSNeWJhDkafqrU to Agent 8027[39m
+20:04:01 [32m[32minfo[32m[39m: [32m[32m🔧 Starting ENHANCED bot assignment: Bot CgcnqbKSNeWJhDkafqrU to Agent 8027 in Campaign 001[32m[39m
+2025-08-15 20:04:02:42 [32minfo[39m: [32mAttempting to assign bot CgcnqbKSNeWJhDkafqrU to agent 8027 in campaign 001[39m
+2025-08-15 20:04:02:42 [31merror[39m: [31mFailed to get agents: Invalid session or insufficient permissions[39m
+2025-08-15 20:04:02:42 [31merror[39m: [31mFailed to assign bot to agent: Invalid session or insufficient permissions[39m
+20:04:02 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Enhanced bot assignment with aggressive activation failed[31m[39m
+2025-08-15 20:04:02:42 [31merror[39m: [31mTest bot assignment failed: Invalid session or insufficient permissions[39m
+2025-08-15 20:04:58:458 [32minfo[39m: [32mBot created with ID: xkylwSrh4CZ3809Ngk9y[39m
+2025-08-15 20:04:58:458 [32minfo[39m: [32mTest bot created: xkylwSrh4CZ3809Ngk9y[39m
+2025-08-15 20:04:58:458 [32minfo[39m: [32mTest bot assignment: Bot xkylwSrh4CZ3809Ngk9y to Agent 8027[39m
+20:04:58 [32m[32minfo[32m[39m: [32m[32m🔧 Starting ENHANCED bot assignment: Bot xkylwSrh4CZ3809Ngk9y to Agent 8027 in Campaign 001[32m[39m
+2025-08-15 20:04:59:459 [32minfo[39m: [32mAttempting to assign bot xkylwSrh4CZ3809Ngk9y to agent 8027 in campaign 001[39m
+2025-08-15 20:04:59:459 [31merror[39m: [31mFailed to get agents: Invalid session or insufficient permissions[39m
+2025-08-15 20:04:59:459 [31merror[39m: [31mFailed to assign bot to agent: Invalid session or insufficient permissions[39m
+20:04:59 [31m[31merror[31m[39m: [31m[31m❌ ERROR: Enhanced bot assignment with aggressive activation failed[31m[39m
+2025-08-15 20:04:59:459 [31merror[39m: [31mTest bot assignment failed: Invalid session or insufficient permissions[39m
+2025-08-15 20:04:59:459 [32minfo[39m: [32m[TEST-BOT-AUDIO] Testing bot audio for botId: xkylwSrh4CZ3809Ngk9y[39m
+2025-08-15 20:05:00:50 [32minfo[39m: [32m[TEST-BOT-AUDIO] Using message: "Hello! This is Agent 8027's AI assistant. I'm ready to help you. Can you hear me clearly?"[39m
+2025-08-15 20:05:00:50 [32minfo[39m: [32m[TEST-BOT-AUDIO] Using voice: en-US-Standard-J[39m
+2025-08-15 20:05:00:50 [31merror[39m: [31mTTS synthesis failed: Invalid voice preset: en-US-Standard-J[39m
+2025-08-15 20:05:00:50 [31merror[39m: [31m[TEST-BOT-AUDIO] Bot audio test failed: Invalid voice preset: en-US-Standard-J[39m
+20:05:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:06:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:07:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:08:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:09:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:10:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:11:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:12:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:13:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:14:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m
+20:15:00 [32m[32minfo[32m[39m: [32m[32m🔧 MONITORING SUMMARY: 0/0 agents are READY[32m[39m

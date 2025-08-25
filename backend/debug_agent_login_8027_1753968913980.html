@@ -1,0 +1,111 @@
+<!--?xml version="1.0" encoding="UTF-8"?--><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<link rel="stylesheet" type="text/css" href="css/custom.css">
+<script language="JavaScript" src="calendar_db.js"></script>
+<link rel="stylesheet" href="calendar.css">
+<!-- VERSION: 2.14-651c     BUILD: 211223-0906 -->
+<!-- BROWSER: 770 x 500     800 x 600 -->
+
+    <script type="text/javascript">
+
+	<!-- 
+	var BrowseWidth = 0;
+	var BrowseHeight = 0;
+
+	function browser_dimensions() 
+		{
+	BrowseWidth = window.innerWidth;
+		BrowseHeight = window.innerHeight;
+
+		document.vicidial_form.JS_browser_width.value = BrowseWidth;
+		document.vicidial_form.JS_browser_height.value = BrowseHeight;
+		}
+
+	// ################################################################################
+	// Send Request for allowable campaigns to populate the campaigns pull-down
+		function login_allowable_campaigns() 
+			{
+		//	alert(document.vicidial_form.JS_browser_width.value + '|' + BrowseWidth + '|' + document.vicidial_form.JS_browser_height.value + '|' + BrowseHeight);
+			var xmlhttp=false;
+			/*@cc_on @*/
+			/*@if (@_jscript_version >= 5)
+			// JScript gives us Conditional compilation, we can cope with old IE versions.
+			// and security blocked creation of the objects.
+			 try {
+			  xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+			 } catch (e) {
+			  try {
+			   xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+			  } catch (E) {
+			   xmlhttp = false;
+			  }
+			 }
+			@end @*/
+			if (!xmlhttp && typeof XMLHttpRequest!='undefined')
+				{
+				xmlhttp = new XMLHttpRequest();
+				}
+			if (xmlhttp) 
+				{ 
+				logincampaign_query = "&user=" + document.vicidial_form.VD_login.value + "&pass=" + document.vicidial_form.VD_pass.value + "&ACTION=LogiNCamPaigns&format=html";
+				xmlhttp.open('POST', 'vdc_db_query.php'); 
+				xmlhttp.setRequestHeader('Content-Type','application/x-www-form-urlencoded; charset=UTF-8');
+				xmlhttp.send(logincampaign_query); 
+				xmlhttp.onreadystatechange = function() 
+					{ 
+					if (xmlhttp.readyState == 4 && xmlhttp.status == 200) 
+						{
+						Nactiveext = null;
+						Nactiveext = xmlhttp.responseText;
+					//	alert(logincampaign_query);
+					//	alert(xmlhttp.responseText);
+						document.getElementById("LogiNCamPaigns").innerHTML = Nactiveext;
+						document.getElementById("LogiNReseT").innerHTML = "<input type=\"button\" value=\"Refresh Campaign List\" onclick=\"login_allowable_campaigns()\" />";
+						document.getElementById("VD_campaign").focus();
+						}
+					}
+				delete xmlhttp;
+				}
+			}
+	// -->
+	</script>
+
+	<title>Agent web client: Campaign Login</title>
+</head>
+<body onresize="browser_dimensions();" onload="browser_dimensions();">
+<a href="./timeclock.php?referrer=agent&amp;pl=8027&amp;pp=hello123&amp;VD_login=&amp;VD_pass="> <font class="sb_text">Timeclock</font></a><font class="sb_text"> | </font><a href="./vicidial-grey.php?pl=8027&amp;pp=hello123&amp;VD_login=&amp;VD_pass="> <font class="sb_text">Old Agent Screen</font></a><br>
+<table width="100%"><tbody><tr><td></td>
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+</tr></tbody></table>
+<form name="vicidial_form" id="vicidial_form" action="https://allegientlead.dialerhosting.com/agc/vicidial.php" method="post">
+<input type="hidden" name="DB" value="0">
+<input type="hidden" name="JS_browser_height" id="JS_browser_height" value="600">
+<input type="hidden" name="JS_browser_width" id="JS_browser_width" value="800">
+<input type="hidden" name="phone_login" value="8027">
+<input type="hidden" name="phone_pass" value="hello123">
+<input type="hidden" name="LOGINvarONE" id="LOGINvarONE" value="">
+<input type="hidden" name="LOGINvarTWO" id="LOGINvarTWO" value="">
+<input type="hidden" name="LOGINvarTHREE" id="LOGINvarTHREE" value="">
+<input type="hidden" name="LOGINvarFOUR" id="LOGINvarFOUR" value="">
+<input type="hidden" name="LOGINvarFIVE" id="LOGINvarFIVE" value="">
+<input type="hidden" name="hide_relogin_fields" id="hide_relogin_fields" value="">
+<center><br><b></b><br><br><table width="460px" cellpadding="3" cellspacing="0" bgcolor="#D9E6FE"><tbody><tr bgcolor="white"><td align="left" valign="bottom" bgcolor="#015B91" width="170"><img src="./images/vicidial_admin_web_logo.png" border="0" height="45" width="170" alt="Agent Screen"></td><td align="center" valign="middle" bgcolor="#015B91"> <font class="sh_text_white">Campaign Login</font> </td></tr>
+<tr><td align="left" colspan="2"><font size="1"> &nbsp; </font></td></tr>
+<tr><td align="right"><font class="skb_text">User Login:</font>  </td><td align="left"><input type="text" name="VD_login" size="20" maxlength="20" value=""></td></tr>
+<tr><td align="right"><font class="skb_text">User Password:</font>  </td><td align="left"><input type="password" name="VD_pass" size="20" maxlength="100" value=""></td></tr>
+<tr><td align="right" valign="top"><font class="skb_text">Campaign:</font>  </td><td align="left"><font class="skb_text"><span id="LogiNCamPaigns"><select size="1" name="VD_campaign" id="VD_campaign" onfocus="login_allowable_campaigns()">
+<option value=""></option>
+</select>
+</span></font></td></tr>
+<tr><td align="center" colspan="2"><input type="submit" name="SUBMIT" value="SUBMIT"> &nbsp; 
+<span id="LogiNReseT"></span></td></tr>
+<tr><td align="left" colspan="2"><font class="body_tiny"><br>VERSION: 2.14-651c &nbsp; &nbsp; &nbsp; BUILD: 211223-0906</font></td></tr>
+</tbody></table>
+
+
+
+
+
+
+</center></form></body></html>

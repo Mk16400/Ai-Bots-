@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        button { margin: 10px 5px; padding: 10px 20px; font-size: 14px; cursor: pointer; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Frontend API Test</h1>
+    
+    <div class="test-section">
+        <h2>Authentication</h2>
+        <button onclick="testAuth()">Test Authentication</button>
+        <div id="auth-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Bot Management</h2>
+        <button onclick="testCreateBot()">Test Create Bot</button>
+        <button onclick="testGetBots()">Test Get Bots</button>
+        <div id="bot-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Quick Assign</h2>
+        <button onclick="testQuickAssign()">Test Quick Assign</button>
+        <div id="quick-assign-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Debug</h2>
+        <button onclick="debugAuth()">Debug Auth Data</button>
+        <button onclick="clearAuth()">Clear Auth Data</button>
+        <div id="debug-result"></div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const BOT_SERVICE_URL = 'http://localhost:3001/api';
+        
+        let authToken = null;
+        
+        function log(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${message}`;
+            element.appendChild(div);
+        }
+        
+        async function testAuth() {
+            const resultDiv = document.getElementById('auth-result');
+            resultDiv.innerHTML = '';
+            
+            try {
+                log('auth-result', 'Testing authentication...', 'info');
+                
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: '9999',
+                        password: 'kljKDOOytr789',
+                        userType: 'admin'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    if (data.vicidialSession) {
+                        localStorage.setItem('vicidialSession', JSON.stringify(data.vicidialSession));
+                    }
+                    log('auth-result', `✅ Authentication successful! Token: ${authToken.substring(0, 20)}...`, 'success');
+                } else {
+                    log('auth-result', `❌ Authentication failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                log('auth-result', `❌ Authentication error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testCreateBot() {
+            const resultDiv = document.getElementById('bot-result');
+            resultDiv.innerHTML = '';
+            
+            if (!authToken) {
+                log('bot-result', '❌ Please authenticate first', 'error');
+                return;
+            }
+            
+            try {
+                log('bot-result', 'Testing bot creation...', 'info');
+                
+                const response = await fetch(`${API_BASE_URL}/bots`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'HTML Test Bot',
+                        script: 'Hello! This is a test bot created via HTML test page.',
+                        voice: 'en-US-Standard-A',
+                        intents: [
+                            {
+                                name: 'greeting',
+                                keywords: ['hello', 'hi'],
+                                response: 'Hello there!',
+                                action: 'continue'
+                            }
+                        ]
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('bot-result', `✅ Bot created successfully! ID: ${data.bot.id}`, 'success');
+                    window.lastBotId = data.bot.id;
+                } else {
+                    log('bot-result', `❌ Bot creation failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                log('bot-result', `❌ Bot creation error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testGetBots() {
+            const resultDiv = document.getElementById('bot-result');
+            
+            if (!authToken) {
+                log('bot-result', '❌ Please authenticate first', 'error');
+                return;
+            }
+            
+            try {
+                log('bot-result', 'Testing get bots...', 'info');
+                
+                const response = await fetch(`${API_BASE_URL}/bots`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('bot-result', `✅ Retrieved ${data.bots.length} bots`, 'success');
+                } else {
+                    log('bot-result', `❌ Get bots failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                log('bot-result', `❌ Get bots error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testQuickAssign() {
+            const resultDiv = document.getElementById('quick-assign-result');
+            resultDiv.innerHTML = '';
+            
+            try {
+                log('quick-assign-result', 'Testing Quick Assign...', 'info');
+                
+                const response = await fetch(`${BOT_SERVICE_URL}/bot/create-and-assign`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        agentId: '8029',
+                        campaign: '001',
+                        botConfig: {
+                            name: 'HTML Quick Assign Test Bot',
+                            script: 'Hello! This is a quick assign test bot from HTML.'
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('quick-assign-result', `✅ Quick Assign successful! Bot ID: ${data.botId}, Agent: ${data.agentId}`, 'success');
+                    window.lastQuickAssignBotId = data.botId;
+                    
+                    // Test status
+                    setTimeout(async () => {
+                        try {
+                            const statusResponse = await fetch(`${BOT_SERVICE_URL}/bot/${data.botId}/status`);
+                            const statusData = await statusResponse.json();
+                            if (statusData.success) {
+                                log('quick-assign-result', `✅ Bot Status: ${statusData.status}, Active: ${statusData.autoDialingActive}`, 'success');
+                            }
+                        } catch (statusError) {
+                            log('quick-assign-result', `❌ Status check error: ${statusError.message}`, 'error');
+                        }
+                    }, 2000);
+                } else {
+                    log('quick-assign-result', `❌ Quick Assign failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                log('quick-assign-result', `❌ Quick Assign error: ${error.message}`, 'error');
+            }
+        }
+        
+        function debugAuth() {
+            const resultDiv = document.getElementById('debug-result');
+            resultDiv.innerHTML = '';
+            
+            log('debug-result', '=== AUTH DEBUG ===', 'info');
+            log('debug-result', `authToken (memory): ${authToken ? authToken.substring(0, 30) + '...' : 'null'}`, 'info');
+            log('debug-result', `localStorage.authToken: ${localStorage.getItem('authToken') ? localStorage.getItem('authToken').substring(0, 30) + '...' : 'null'}`, 'info');
+            log('debug-result', `localStorage.user: ${localStorage.getItem('user')}`, 'info');
+            log('debug-result', `localStorage.vicidialSession: ${localStorage.getItem('vicidialSession')}`, 'info');
+        }
+        
+        function clearAuth() {
+            const resultDiv = document.getElementById('debug-result');
+            
+            authToken = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('vicidialSession');
+            
+            log('debug-result', '✅ Auth data cleared', 'success');
+        }
+        
+        // Load auth token from localStorage on page load
+        window.addEventListener('load', function() {
+            authToken = localStorage.getItem('authToken');
+            if (authToken) {
+                log('debug-result', '✅ Found existing auth token', 'success');
+            }
+        });
+    </script>
+</body>
+</html>

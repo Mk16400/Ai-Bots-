@@ -1,0 +1,40 @@
+# Copy this file to .env and update the values as needed
+
+# Google Cloud Configuration
+GOOGLE_CLOUD_PROJECT_ID=voicebotai-39243
+GOOGLE_APPLICATION_CREDENTIALS=./config/voicebotai-39243-8dc1643e3e21.json
+
+# Asterisk AMI Configuration
+ASTERISK_HOST=138.201.82.40
+ASTERISK_PORT=5038
+ASTERISK_USER=admin
+ASTERISK_PASS=1234
+
+# Firebase Configuration
+FIREBASE_PROJECT_ID=voicebotai-39243
+
+# Vicidial Configuration
+VICIDIAL_BASE_URL=https://allegientlead.dialerhosting.com/A11EgIeNt
+VICIDIAL_ADMIN_URL=https://allegientlead.dialerhosting.com/A11EgIeNt/admin.php
+VICIDIAL_AGENT_URL=https://allegientlead.dialerhosting.com/agc/vicidial.php
+VICIDIAL_API_URL=https://allegientlead.dialerhosting.com/agc/api.php
+VICIDIAL_USER=9999
+
+# Audio Configuration
+VICIDIAL_AUDIO_DIR=/var/lib/asterisk/sounds/
+AUDIO_CACHE_DIR=./audio_cache/
+AUDIO_OUTPUT_DIR=./audio_output/
+
+# Server Configuration
+NODE_ENV=development
+PORT=5000
+JWT_SECRET=your-jwt-secret-key-here
+
+# Logging Configuration
+LOG_LEVEL=info
+AMI_DEBUG=false
+
+# Bot Configuration
+MAX_CONCURRENT_CALLS=10
+CALL_TIMEOUT=30000
+CONVERSATION_TIMEOUT=300000 
