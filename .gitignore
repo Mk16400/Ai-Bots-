@@ -26,3 +26,10 @@ backend/config/*.json
 *.p12
 .env
 .env.*
+# Secrets
+backend/config/*.json
+*.json
+*.pem
+*.p12
+.env
+.env.*
