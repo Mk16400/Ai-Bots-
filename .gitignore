@@ -1,1 +1,28 @@
-node_modules
+# Node
+node_modules/
+**/node_modules/
+
+# Logs
+logs/
+**/logs/
+*.log
+*.log.*
+
+# Caches / build outputs
+.cache/
+**/.cache/
+dist/
+build/
+coverage/
+
+# Env
+.env
+.env.*
+
+# Secrets
+backend/config/*.json
+*.json
+*.pem
+*.p12
+.env
+.env.*
